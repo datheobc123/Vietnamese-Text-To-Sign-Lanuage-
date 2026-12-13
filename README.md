@@ -152,7 +152,7 @@ conda activate vsl-text2sign
 
 ---
 
-## 4. Quickstart (5-Minute Out-of-the-Box Verification)
+## 4. Quickstart
 
 No external weight downloads are needed to verify the installation, tests, benchmark tables, and sample video rendering:
 
@@ -234,9 +234,9 @@ uvicorn app.server:app --host 0.0.0.0 --port 8000
 
 ---
 
-## 7. Reproducing Paper Experiments & Benchmarks
+## 7. Experiments & Benchmarks
 
-### 7.1 Text-to-Gloss Model Comparison (1.3K Benchmark, Vietnamese-Safe Metrics)
+### 7.1 Text-to-Gloss Model Comparison
 ```bash
 python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/eval_1k3 --mode vietnamese
 ```
@@ -330,14 +330,3 @@ python scripts/eval/benchmark_rendering.py --pose-dir data/sample_poses --resolu
 
 ## 9. Citation
 
-If you use this codebase, corpus, or benchmark suite in your research, please cite:
-
-```bibtex
-@misc{vsl_text2sign_2026,
-  author = {Quan, N. H. and Contributors},
-  title = {Vietnamese Text-to-Sign Language (VSL) Translation and Synthesis Framework},
-  year = {2026},
-  publisher = {GitHub},
-  howpublished = {\url{https://github.com/datheobc123/Vietnamese-Text-To-Sign-Lanuage-}}
-}
-```
