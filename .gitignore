@@ -2,14 +2,20 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+build/
+dist/
 
 # Caches & Environments
 .venv/
-env/
 venv/
+env/
 t2s/
 .cache/
 .pytest_cache/
+huggingface_cache/
+checkpoints/
+.env
 
 # IDE & OS files
 .vscode/
@@ -27,12 +33,15 @@ output/
 tmp/
 *.log
 
-# Large Deep Learning Weights (Use Git LFS or external links for these)
+# Large Deep Learning Weights (Use external storage / Git LFS)
 *.bin
 *.safetensors
 *.pt
 *.ckpt
+*.h5
+models/vit5_sign_grammar/*
+!models/vit5_sign_grammar/.gitkeep
 
-# Full raw pose directory if placed locally (keep sample poses)
+# Full raw pose directory (keep curated data/sample_poses/)
 data/poses/*
 !data/poses/.gitkeep
