@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "vsl10k": {
+    "raw_total_rows": 10000,
+    "dropped_empty_rows": 0,
+    "valid_rows": 10000,
+    "unique_group_keys": 9355,
+    "duplicates_removed": 645,
+    "conflicting_input_groups_resolved": 23,
+    "cross_corpus_overlaps_removed": 3,
+    "cross_corpus_overlap_keys": [
+      "cha nào con nấy",
+      "có đau không",
+      "vâng tôi biết"
+    ],
+    "final_clean_unique_pairs": 9352,
+    "splits": {
+      "train": 6733,
+      "val": 748,
+      "test": 1871
+    },
+    "naive_80_20_duplicate_leak_test_rows": 197,
+    "naive_80_20_duplicate_leak_pct": 9.85
+  },
+  "vsl1k3": {
+    "raw_total_rows": 1266,
+    "dropped_empty_rows": 25,
+    "valid_rows": 1241,
+    "unique_group_keys": 717,
+    "duplicates_removed": 524,
+    "conflicting_input_groups_resolved": 1,
+    "splits": {
+      "eval_dedup_strict": 717,
+      "eval_raw_valid": 1241,
+      "train": 502,
+      "val": 72,
+      "test": 143
+    }
+  },
+  "leakage_checks": {
+    "vsl10k_train_val_overlap": 0,
+    "vsl10k_train_test_overlap": 0,
+    "vsl10k_val_test_overlap": 0,
+    "vsl1k3_train_val_overlap": 0,
+    "vsl1k3_train_test_overlap": 0,
+    "vsl1k3_val_test_overlap": 0,
+    "cross_corpus_vsl10k_vsl1k3_overlap": 0
+  }
+}

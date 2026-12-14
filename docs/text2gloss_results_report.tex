@@ -1,0 +1,383 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.7cm,bottom=1.7cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}[Scale=0.86]
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% Color palette (clean academic navy & slate)
+\definecolor{NavyPrimary}{HTML}{1B365D}
+\definecolor{SlateAccent}{HTML}{2C5282}
+\definecolor{LightBg}{HTML}{F4F7FA}
+\definecolor{WarnBg}{HTML}{FFF8EB}
+\definecolor{WarnBorder}{HTML}{D97706}
+\definecolor{RowStripe}{HTML}{F8FAFC}
+\definecolor{MutedText}{HTML}{4A5568}
+\definecolor{BestHighlight}{HTML}{EBF4FF}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=NavyPrimary,
+  urlcolor=SlateAccent,
+  pdftitle={Báo Cáo Kết Quả Thực Nghiệm Text-to-Gloss Không Data Leak (VSL-10K \& VSL-1k3)},
+  pdfauthor={VSL Text-to-Sign Research}
+}
+
+% Captions & spacing
+\renewcommand{\tablename}{Bảng}
+\captionsetup[table]{
+  font={small,sf},
+  labelfont={bf,color=NavyPrimary},
+  skip=4pt,
+  justification=raggedright,
+  singlelinecheck=false
+}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+% Section formatting
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\sffamily\bfseries\color{NavyPrimary}}
+  {\thesection}{0.6em}{}[\vspace{-4pt}\color{NavyPrimary}\titlerule]
+\titleformat{\subsection}
+  {\normalsize\sffamily\bfseries\color{SlateAccent}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{MutedText}Thực nghiệm Text-to-Gloss Không Data Leak (VSL-10K \& VSL-1k3)}
+\fancyhead[R]{\footnotesize\sffamily\color{MutedText}Vietnamese Text-to-Sign Framework}
+\fancyfoot[C]{\footnotesize\sffamily\color{MutedText}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Custom callout boxes (unbreakable so short notes stay cleanly on one page)
+\newtcolorbox{notebox}[1]{
+  colback=LightBg,
+  colframe=SlateAccent,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\small\sffamily\bfseries\color{NavyPrimary},
+  coltitle=NavyPrimary,
+  colbacktitle=LightBg,
+  attach title to upper={\par\vspace{2pt}},
+  title={#1}
+}
+
+\newtcolorbox{warnbox}[1]{
+  colback=WarnBg,
+  colframe=WarnBorder,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\small\sffamily\bfseries\color{WarnBorder!80!black},
+  coltitle=WarnBorder!80!black,
+  colbacktitle=WarnBg,
+  attach title to upper={\par\vspace{2pt}},
+  title={#1}
+}
+
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\down}{\ensuremath{\downarrow}}
+\newcommand{\up}{\ensuremath{\uparrow}}
+
+\begin{document}
+
+% Title Banner
+\begin{tcolorbox}[
+  colback=NavyPrimary,
+  colframe=NavyPrimary,
+  arc=3pt,
+  top=9pt, bottom=9pt, left=13pt, right=13pt
+]
+  {\LARGE\sffamily\bfseries\color{white} Báo Cáo Kết Quả Thực Nghiệm Text-to-Gloss}\\[3pt]
+  {\normalsize\sffamily\color{white!88!LightBg} Đánh giá Không Data Leak trên Tập Dữ Liệu VSL-10K và VSL-1k3 (Kèm Ghi Chú Kỹ Thuật)}\\[6pt]
+  {\footnotesize\sffamily\color{white!80!LightBg}
+    \textbf{Phần cứng:} NVIDIA GeForce RTX 3090 Ti (24\,GB VRAM, \texttt{CUDA\_VISIBLE\_DEVICES=0}, \texttt{bf16}) \quad|\quad
+    \textbf{Môi trường:} Python 3.10.19, PyTorch 2.14.1+cu130, Transformers 4.57.6, \texttt{seed=42}
+  }
+\end{tcolorbox}
+
+\vspace{2pt}
+
+% Overview & Anti-Leakage Note
+\begin{notebox}{Ghi chú Thiết lập Đánh giá \& Đảm bảo 0\% Data Leak}
+\small
+Toàn bộ các bảng trong mục này sử dụng chuẩn đánh giá \textbf{Vietnamese-safe} (\texttt{--mode vietnamese} trong \texttt{evaluate\_text2gloss.py}): bảo toàn đầy đủ dấu thanh tiếng Việt, tính \texttt{corpus\_bleu} ở mức toàn tập, \texttt{ROUGE-1/2/L} với \texttt{use\_stemmer=False}, và giải mã giữ nguyên khoảng trắng dấu câu (\texttt{clean\_up\_tokenization\_spaces=False}, \texttt{num\_beams=5} cho các mô hình Transformer, giải mã greedy cho BiGRU+Attention).
+
+\vspace{3pt}
+\textbf{Quy trình khử rò rỉ dữ liệu (\texttt{audit\_report.json}, 0.00\% chồng chéo trên cả 7 cặp kiểm tra):}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt, parsep=0pt]
+  \item \textbf{VSL-10K} (10{,}000 dòng gốc): loại bỏ 645 dòng trùng \texttt{group\_key} (xử lý 23 nhóm xung đột nhãn bằng bỏ phiếu đa số tất định) và gỡ 3 câu giao thoa với VSL-1k3 (\emph{``cha nào con nấy''}, \emph{``có đau không''}, \emph{``vâng tôi biết''}) $\rightarrow$ còn \textbf{9{,}352} cặp duy nhất, chia \textbf{6{,}733 train / 748 val / 1{,}871 test}. \emph{(Lưu ý: chia thô 80/20 trên dữ liệu gốc làm rò rỉ 197/2{,}000 = 9.85\% câu test chỉ riêng do trùng lặp.)}
+  \item \textbf{VSL-1k3} (1{,}266 dòng gốc): loại 25 dòng thiếu nhãn \texttt{nnkh} (còn 1{,}241 dòng hợp lệ) và loại \textbf{524 dòng trùng (42.2\%)} $\rightarrow$ còn \textbf{717} cặp duy nhất, chia \textbf{502 train / 72 val / 143 test}.
+  \item \textbf{Chống rò rỉ khi huấn luyện:} Early stopping và chọn checkpoint tốt nhất chỉ dựa trên \texttt{val\_loss}; từ điển của BiGRU+Attention chỉ được dựng từ tập \texttt{train}.
+  \item \textbf{Ghi chú về PhoBERT:} Vì \texttt{vinai/phobert-base} và \texttt{vinai/phobert-base-v2} đang ở chế độ gated repo trên Hugging Face (HTTP 401), mô hình \textbf{PhoBERT2PhoBERT} (\texttt{EncoderDecoderModel}) được khởi tạo từ backbone PhoBERT công khai đã dùng trong dự án là \texttt{VoVanPhuc/sup-SimCSE-VietNamese-phobert-base}.
+\end{itemize}
+\end{notebox}
+
+% ==============================================================================
+\setcounter{section}{2}
+\section{Kết Quả Thực Nghiệm Chi Tiết}
+
+% ------------------------------------------------------------------------------
+\subsection{Thực nghiệm In-Domain trên VSL-10K (Tập Test Sạch $N = 1{,}871$, 0\% Data Leak)}
+
+Cả 6 kiến trúc đều được huấn luyện trên cùng tập \texttt{vsl10k\_train.csv} (6{,}733 câu), chọn điểm dừng trên \texttt{vsl10k\_val.csv} (748 câu) và đánh giá một lần duy nhất trên tập test sạch \texttt{vsl10k\_test.csv} (1{,}871 câu chưa từng xuất hiện).
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh hiệu năng và chi phí huấn luyện của 6 mô hình Text-to-Gloss trên tập \textbf{VSL-10K} không data leak ($N = 1{,}871$, \texttt{--mode vietnamese}, \texttt{num\_beams=5}). Giá trị tốt nhất ở mỗi cột được \textbf{in đậm}.}
+\label{tab:vsl10k_indomain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Params} & \textbf{Best Ep.} & \textbf{Val Loss} & \textbf{Train} & \textbf{VRAM} & \textbf{WER} & \textbf{BLEU} & \textbf{R-1} & \textbf{R-2} & \textbf{R-L} \\
+ & \textbf{(M)} & \textbf{(Ep. dừng)} & \down & \textbf{(phút)} & \textbf{(GB)} & \textbf{(\%) \down} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} \\
+\midrule
+\rowcolor{BestHighlight}
+\textbf{ViT5-large} (\texttt{VietAI/vit5-large}) & 791.3 & 3 / 6 & \best{0.0942} & 126.2 & 7.62 & \best{1.84} & \best{96.98} & 99.13 & 98.31 & 99.01 \\
+\textbf{ViT5-base} (\texttt{VietAI/vit5-base}) & 226.0 & 4 / 7 & 0.1067 & 26.2 & 4.45 & 1.86 & 96.80 & \best{99.21} & \best{98.37} & \best{99.07} \\
+\rowcolor{RowStripe}
+\textbf{BARTpho-word} (\texttt{vinai/bartpho-word}) & 420.4 & 4 / 7 & 0.0980 & 24.5 & 7.85 & 2.32 & 95.99 & 99.08 & 98.11 & 98.89 \\
+\textbf{BARTpho-syllable} (\texttt{vinai/bartpho-syllable}) & 395.8 & 6 / 9 & 0.0964 & 31.3 & 7.39 & 2.47 & 95.87 & 98.95 & 97.83 & 98.76 \\
+\rowcolor{RowStripe}
+\textbf{PhoBERT2PhoBERT} (\texttt{sup-SimCSE-phobert-base}) & 298.4 & 12 / 15 & 0.3963 & 58.8 & 5.57 & 4.75 & 90.97 & 97.17 & 95.01 & 97.02 \\
+\textbf{BiGRU + Attention Seq2Seq} (scratch) & 14.2 & 8 / 18 & 1.2467 & 3.1 & 0.95 & 13.98 & 73.98 & 91.45 & 86.28 & 91.09 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{notebox}{Nhận xét \& Ghi chú — Mục 3.1 (VSL-10K In-Domain)}
+\small
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Thứ hạng kiến trúc nhất quán:} Sau khi loại bỏ hoàn toàn data leak, thứ tự chất lượng rất rõ ràng: \texttt{ViT5-large $\approx$ ViT5-base $>$ BARTpho-word $>$ BARTpho-syllable $>$ PhoBERT2PhoBERT $>$ BiGRU+Attention}.
+  \item \textbf{Đánh đổi hiệu năng -- tài nguyên:} \texttt{ViT5-large} đạt WER thấp nhất (\textbf{1.84\%}) và BLEU cao nhất (\textbf{96.98\%}), trong khi \texttt{ViT5-base} dẫn đầu toàn diện ở ROUGE-1/2/L (\textbf{99.21\% / 98.37\% / 99.07\%}) với kích thước nhỏ hơn \textbf{3.5$\times$}, tiết kiệm VRAM hơn (4.45\,GB so với 7.62\,GB) và thời gian huấn luyện nhanh hơn \textbf{4.8$\times$} $\rightarrow$ tối ưu nhất để triển khai thực tế.
+  \item \textbf{Khoảng cách Encoder-only vs.\ Pretrained Seq2Seq:} \texttt{PhoBERT2PhoBERT} phải học lại toàn bộ các tầng cross-attention và lớp giải mã từ khởi tạo ngẫu nhiên nên đạt WER 4.75\% (BLEU 90.97\%) — vượt trội so với \texttt{BiGRU+Attention} (WER 13.98\%) nhưng kém các mô hình pretrained Seq2Seq nguyên bản (\texttt{ViT5}, \texttt{BARTpho}) khoảng 2.3--2.9 điểm phần trăm WER.
+  \item \textbf{Lưu ý kỹ thuật \texttt{ViT5-large}:} Huấn luyện bằng \texttt{adafactor} + \texttt{gradient\_checkpointing} + \texttt{bf16} (\texttt{batch\_size=4}, \texttt{grad\_accum=4}, \texttt{lr=1e-4}) giúp đỉnh VRAM ổn định ở 7.62\,GB, hoàn toàn tương thích với GPU 10--12\,GB trống.
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------------------------
+\clearpage
+\subsection{Đánh giá Cross-Domain Zero-Shot: VSL-10K $\rightarrow$ VSL-1k3 (Không Data Leak)}
+
+Các mô hình đã huấn luyện trên tập sạch VSL-10K ở Mục 3.1 được đánh giá trực tiếp (zero-shot, không fine-tune thêm) trên bộ dữ liệu ngoài miền VSL-1k3.
+
+\begin{warnbox}{Ghi chú Quan trọng: Ý nghĩa của Native (\texttt{\_}) và Space-Norm (\texttt{\_} $\rightarrow$ khoảng trắng) trên VSL-1k3}
+\small
+Nhãn \texttt{nnkh} gốc trong \texttt{Corpus-Vie-VSL-1k3} nối các từ ghép bằng dấu gạch dưới \texttt{\_} (ví dụ: \texttt{giáo\_viên 3}, \texttt{cơ\_giới\_hóa}) và không có dấu chấm cuối câu; ngược lại, \texttt{VSL-10K} tách âm tiết bằng khoảng trắng (\texttt{giáo viên 3}) và có dấu câu cuối câu.
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Native (\texttt{\_}):} giữ nguyên dấu \texttt{\_} khi chấm WER/BLEU. Nếu nhãn là \texttt{giáo\_viên 3} (2 token) mà mô hình sinh \texttt{giáo viên 3} (3 token) — dù đúng nghĩa và trật tự — \texttt{jiwer.wer} vẫn tính 1 lỗi thay thế + 1 lỗi chèn, làm WER tăng giả tạo thêm \textbf{+37 đến +41 điểm \%} (trong khi ROUGE-1 tự tách trên \texttt{\_} nên vẫn giữ nguyên $\sim$88\%).
+  \item \textbf{Space-Norm (\texttt{\_} $\rightarrow$ \texttt{' '}):} thay \texttt{\_} bằng khoảng trắng ở cả nhãn và dự đoán trước khi tính WER/BLEU, phản ánh đúng độ chính xác từ ngữ và trật tự ngữ pháp VSL, đồng thời khớp hoàn toàn với bộ \texttt{eval\_1k3} gốc của repo (cột \texttt{reference} có 0 dấu \texttt{\_}).
+\end{itemize}
+\end{warnbox}
+
+\begin{table}[htbp]
+\centering
+\caption{Đánh giá Cross-Domain Zero-Shot (\textbf{VSL-10K $\rightarrow$ VSL-1k3}) trên tập \textbf{VSL-1k3 đã khử trùng lặp tuyệt đối} ($N = 717$, 0\% giao thoa với VSL-10K, chuẩn hóa \texttt{\_} $\rightarrow$ khoảng trắng).}
+\label{tab:cross_717}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Mô hình (Train trên VSL-10K sạch)} & \textbf{Samples} & \textbf{WER} & \textbf{BLEU} & \textbf{R-1} & \textbf{R-2} & \textbf{R-L} & \textbf{WER gốc (giữ \texttt{\_})} \\
+ & & \textbf{(\%) \down} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \down} \\
+\midrule
+\rowcolor{BestHighlight}
+\textbf{BARTpho-syllable} (\texttt{vinai/bartpho-syllable}) & 717 & \best{58.64} & \best{32.21} & 88.20 & 65.31 & 75.63 & \best{95.75} \\
+\textbf{ViT5-large} (\texttt{VietAI/vit5-large}) & 717 & 59.31 & 31.75 & \best{88.42} & \best{65.67} & \best{75.99} & 98.86 \\
+\rowcolor{RowStripe}
+\textbf{BARTpho-word} (\texttt{vinai/bartpho-word}) & 717 & 62.38 & 30.28 & 87.38 & 64.62 & 75.05 & 101.57 \\
+\textbf{ViT5-base} (\texttt{VietAI/vit5-base}) & 717 & 68.44 & 29.22 & 88.01 & 65.50 & 75.67 & 109.56 \\
+\rowcolor{RowStripe}
+\textbf{PhoBERT2PhoBERT} (\texttt{sup-SimCSE-phobert-base}) & 717 & 71.46 & 22.42 & 80.65 & 56.68 & 69.50 & 107.01 \\
+\textbf{BiGRU + Attention Seq2Seq} (scratch) & 717 & 74.12 & 16.34 & 72.55 & 47.54 & 63.05 & 101.43 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu Cross-Domain trên toàn bộ \textbf{1{,}241 dòng hợp lệ của VSL-1k3} (chuẩn hóa \texttt{\_} $\rightarrow$ khoảng trắng, tương ứng trực tiếp với Bảng~7.1 trong README gốc).}
+\label{tab:cross_1241}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Mô hình (Train trên VSL-10K sạch)} & \textbf{Samples} & \textbf{WER (\%)\,\down} & \textbf{BLEU (\%)\,\up} & \textbf{ROUGE-1 (\%)\,\up} & \textbf{ROUGE-2 (\%)\,\up} & \textbf{ROUGE-L (\%)\,\up} \\
+\midrule
+\rowcolor{BestHighlight}
+\textbf{BARTpho-syllable} (\texttt{vinai/bartpho-syllable}) & 1{,}241 & \best{58.62} & \best{32.54} & 87.64 & 65.34 & 75.66 \\
+\textbf{ViT5-large} (\texttt{VietAI/vit5-large}) & 1{,}241 & 59.19 & 32.22 & \best{87.80} & 65.56 & \best{75.96} \\
+\rowcolor{RowStripe}
+\textbf{BARTpho-word} (\texttt{vinai/bartpho-word}) & 1{,}241 & 62.79 & 30.72 & 86.84 & 64.66 & 75.10 \\
+\textbf{ViT5-base} (\texttt{VietAI/vit5-base}) & 1{,}241 & 72.63 & 28.79 & 87.40 & \best{65.63} & 75.64 \\
+\rowcolor{RowStripe}
+\textbf{PhoBERT2PhoBERT} (\texttt{sup-SimCSE-phobert-base}) & 1{,}241 & 72.23 & 22.63 & 80.18 & 56.45 & 69.32 \\
+\textbf{BiGRU + Attention Seq2Seq} (scratch) & 1{,}241 & 74.16 & 17.08 & 72.12 & 47.29 & 62.71 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{notebox}{Nhận xét \& Ghi chú — Mục 3.2 (Cross-Domain VSL-10K $\rightarrow$ VSL-1k3)}
+\small
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Khẳng định quy luật tái lập:} Kết quả không data leak tái lập chính xác thứ hạng của Bảng~7.1 gốc: \texttt{BARTpho-syllable} đạt WER thấp nhất (\textbf{58.64\%}) và BLEU cao nhất (\textbf{32.21\%}) khi tổng quát hóa ngoài miền, còn \texttt{ViT5-large} dẫn đầu toàn diện ROUGE-1/2/L (\textbf{88.42\% / 65.67\% / 75.99\%}) và vượt trội rõ rệt so với \texttt{ViT5-base} (giảm \textbf{9.13 điểm \%} WER).
+  \item \textbf{Nguyên nhân domain shift:} Mức WER cross-domain ($\sim$58--68\%) cao hơn nhiều so với in-domain ($\sim$1.8--2.5\%) do sự khác biệt sâu về miền ngôn ngữ và quy chuẩn gán nhãn: VSL-10K chủ yếu là câu hội thoại ngắn có dấu chấm/hỏi cuối câu (33.3\% câu giữ nguyên trật tự), trong khi VSL-1k3 gồm nhiều thành ngữ, câu báo chí dài, chỉ 3.8\% câu giữ nguyên, lược bỏ từ chức năng mạnh hơn và không có dấu câu cuối câu.
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------------------------
+\clearpage
+\subsection{Thực nghiệm In-Domain trên VSL-1k3 (502 Train / 72 Val / 143 Test, 0\% Data Leak)}
+
+Để đo năng lực thích nghi trực tiếp với quy chuẩn ngữ pháp và tách từ gạch dưới (\texttt{\_}) của VSL-1k3 trong điều kiện tài nguyên thấp (low-resource, chỉ 502 cặp huấn luyện duy nhất), cả 6 mô hình được huấn luyện lại hoàn toàn từ đầu trên bộ chia sạch \texttt{vsl1k3\_\{train,val,test\}.csv}.
+
+\begin{table}[htbp]
+\centering
+\caption{Hiệu năng In-Domain trên tập \textbf{VSL-1k3} sạch ($N = 143$ test) theo \textbf{định dạng nguyên gốc giữ dấu \texttt{\_}} (ví dụ: \texttt{giáo\_viên}).}
+\label{tab:vsl1k3_native}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Mô hình (Train In-Domain VSL-1k3)} & \textbf{Best Ep.} & \textbf{Val Loss} & \textbf{Train} & \textbf{WER} & \textbf{BLEU} & \textbf{R-1} & \textbf{R-2} & \textbf{R-L} \\
+ & \textbf{(Ep. dừng)} & \down & \textbf{(phút)} & \textbf{(\%) \down} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} & \textbf{(\%) \up} \\
+\midrule
+\rowcolor{BestHighlight}
+\textbf{ViT5-base} (\texttt{VietAI/vit5-base}) & 5 / 10 & 1.3373 & 7.6 & \best{51.95} & \best{32.11} & 86.12 & 71.46 & \best{79.35} \\
+\textbf{ViT5-large} (\texttt{VietAI/vit5-large}) & 4 / 9 & \best{1.1297} & 19.5 & 55.45 & 28.78 & \best{87.08} & \best{71.85} & 79.32 \\
+\rowcolor{RowStripe}
+\textbf{BARTpho-syllable} (\texttt{vinai/bartpho-syllable}) & 5 / 10 & 1.1568 & 10.7 & 62.60 & 24.62 & 81.96 & 60.58 & 74.25 \\
+\textbf{BARTpho-word} (\texttt{vinai/bartpho-word}) & 2 / 7 & 1.7123 & 8.2 & 68.31 & 23.17 & 84.65 & 67.28 & 77.37 \\
+\rowcolor{RowStripe}
+\textbf{BiGRU + Attention Seq2Seq} (scratch) & 5 / 20 & 5.4909 & 0.5 & 82.99 & 5.22 & 40.90 & 20.64 & 38.18 \\
+\textbf{PhoBERT2PhoBERT} (\texttt{sup-SimCSE-phobert-base}) & 16 / 21 & 4.9028 & 18.9 & 85.97 & 5.50 & 49.24 & 28.01 & 44.05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Hiệu năng In-Domain trên tập \textbf{VSL-1k3} sạch ($N = 143$ test) sau khi \textbf{chuẩn hóa khoảng trắng (\texttt{\_} $\rightarrow$ \texttt{' '})}, cho phép so sánh trực tiếp cùng hệ quy chiếu với Cross-Domain ở Bảng~\ref{tab:cross_717}.}
+\label{tab:vsl1k3_space}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Mô hình (Train trên 502 cặp VSL-1k3 sạch)} & \textbf{Samples} & \textbf{WER (\%)\,\down} & \textbf{BLEU (\%)\,\up} & \textbf{ROUGE-1 (\%)\,\up} & \textbf{ROUGE-2 (\%)\,\up} & \textbf{ROUGE-L (\%)\,\up} \\
+\midrule
+\rowcolor{BestHighlight}
+\textbf{ViT5-base} (\texttt{VietAI/vit5-base}) & 143 & \best{45.87} & \best{42.57} & 86.12 & 71.46 & \best{79.35} \\
+\textbf{ViT5-large} (\texttt{VietAI/vit5-large}) & 143 & 47.44 & 41.34 & \best{87.08} & \best{71.85} & 79.32 \\
+\rowcolor{RowStripe}
+\textbf{BARTpho-word} (\texttt{vinai/bartpho-word}) & 143 & 49.63 & 37.73 & 84.65 & 67.28 & 77.37 \\
+\textbf{BARTpho-syllable} (\texttt{vinai/bartpho-syllable}) & 143 & 53.92 & 30.58 & 81.96 & 60.58 & 74.25 \\
+\rowcolor{RowStripe}
+\textbf{PhoBERT2PhoBERT} (\texttt{sup-SimCSE-phobert-base}) & 143 & 83.49 & 6.93 & 49.24 & 28.01 & 44.05 \\
+\textbf{BiGRU + Attention Seq2Seq} (scratch) & 143 & 84.01 & 6.18 & 40.90 & 20.64 & 38.18 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{notebox}{Nhận xét \& Ghi chú — Mục 3.3 (VSL-1k3 In-Domain, Low-Resource)}
+\small
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Lợi ích vượt trội của huấn luyện In-Domain:} Chỉ với 502 cặp huấn luyện duy nhất, \texttt{ViT5-base} giảm mạnh WER từ 68.44\% (zero-shot) xuống \textbf{45.87\%} (\textbf{$-$22.57 điểm \%}) và nâng BLEU từ 29.22\% lên \textbf{42.57\%} (\textbf{+13.35 điểm \%}), đồng thời tăng ROUGE-2 thêm +5.96 điểm \%.
+  \item \textbf{Hiệu ứng kích thước mô hình trên dữ liệu nhỏ:} \texttt{ViT5-base} (226M) nhỉnh hơn \texttt{ViT5-large} (791M) về WER (45.87\% vs.\ 47.44\%) và BLEU (42.57\% vs.\ 41.34\%) nhờ ít overfit hơn khi số mẫu huấn luyện nhỏ.
+  \item \textbf{Giới hạn ở chế độ dữ liệu rất nhỏ:} \texttt{PhoBERT2PhoBERT} (do lớp cross-attention chưa được tiền huấn luyện) và \texttt{BiGRU+Attention} (train từ đầu) không hội tụ tốt trên 502 cặp (WER $\sim$83--86\%, BLEU $\sim$5--7\%), khẳng định ưu thế tuyệt đối của mô hình pretrained Seq2Seq (\texttt{ViT5}, \texttt{BARTpho}) cho bài toán ngôn ngữ ký hiệu ít tài nguyên.
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------------------------
+\clearpage
+\subsection{Beam-Width Ablation ($b \in \{1, 3, 5, 7, 10\}$) trên VSL-10K Test Sạch ($N = 1{,}871$)}
+
+Để đánh giá ảnh hưởng của độ rộng chùm tìm kiếm (beam width) tới chất lượng dịch ngữ pháp và tốc độ suy luận, thực nghiệm ablation được chạy trên toàn bộ 1{,}871 câu test sạch VSL-10K cho hai mô hình mạnh nhất là \texttt{ViT5-large} và \texttt{ViT5-base}.
+
+\begin{table}[htbp]
+\centering
+\caption{Khảo sát độ rộng chùm tìm kiếm (\textbf{Beam-Width Ablation}) cho \textbf{ViT5-large} và \textbf{ViT5-base} trên tập \textbf{VSL-10K} không data leak ($N = 1{,}871$, \texttt{--mode vietnamese}).}
+\label{tab:beam_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Beam Width} & \textbf{Samples} & \textbf{WER (\%)\,\down} & \textbf{BLEU (\%)\,\up} & \textbf{ROUGE-1 (\%)\,\up} & \textbf{ROUGE-2 (\%)\,\up} & \textbf{ROUGE-L (\%)\,\up} & \textbf{Infer (s)} \\
+\midrule
+\multirow{5}{*}{\textbf{ViT5-large}}
+  & $b = 1$ (Greedy) & 1{,}871 & 1.86 & 96.94 & \best{99.17} & 98.33 & 99.00 & \best{131.0} \\
+  & $b = 3$          & 1{,}871 & 1.95 & 96.90 & 99.09 & 98.23 & 98.94 & 142.2 \\
+  & $b = 5$          & 1{,}871 & 1.84 & 96.98 & 99.13 & 98.31 & 99.01 & 145.1 \\
+  & \cellcolor{BestHighlight}$b = 7$ & \cellcolor{BestHighlight}1{,}871 & \cellcolor{BestHighlight}\best{1.81} & \cellcolor{BestHighlight}\best{97.02} & \cellcolor{BestHighlight}99.15 & \cellcolor{BestHighlight}\best{98.34} & \cellcolor{BestHighlight}\best{99.02} & \cellcolor{BestHighlight}142.1 \\
+  & $b = 10$         & 1{,}871 & 1.83 & 96.98 & \best{99.17} & \best{98.34} & 99.01 & 145.9 \\
+\midrule
+\multirow{5}{*}{\textbf{ViT5-base}}
+  & $b = 1$ (Greedy) & 1{,}871 & 1.88 & 96.78 & 99.18 & 98.33 & 99.03 & \best{38.7} \\
+  & $b = 3$          & 1{,}871 & 1.89 & 96.76 & \best{99.21} & \best{98.37} & 99.06 & 41.8 \\
+  & $b = 5$          & 1{,}871 & 1.86 & 96.80 & \best{99.21} & \best{98.37} & \best{99.07} & 41.0 \\
+  & \cellcolor{BestHighlight}$b = 7$ & \cellcolor{BestHighlight}1{,}871 & \cellcolor{BestHighlight}\best{1.83} & \cellcolor{BestHighlight}\best{96.83} & \cellcolor{BestHighlight}99.19 & \cellcolor{BestHighlight}98.35 & \cellcolor{BestHighlight}99.04 & \cellcolor{BestHighlight}40.7 \\
+  & $b = 10$         & 1{,}871 & 1.85 & 96.82 & 99.18 & 98.33 & 99.03 & 41.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{notebox}{Nhận xét \& Ghi chú — Mục 3.4 (Beam-Width Ablation \& So sánh bản cũ)}
+\small
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Độ ổn định cao theo beam width:} Dao động WER trên toàn dải $b \in \{1..10\}$ rất nhỏ (chỉ 0.05--0.14 điểm \%). Điểm tối ưu cho WER/BLEU đạt tại \textbf{$b = 7$} (\texttt{ViT5-large}: 1.81\% / 97.02\%; \texttt{ViT5-base}: 1.83\% / 96.83\%), trong khi \textbf{$b = 5$} tối ưu ROUGE-L cho \texttt{ViT5-base} (99.07\%).
+  \item \textbf{Tốc độ suy luận:} \texttt{ViT5-base} hoàn thành suy luận 1{,}871 câu chỉ trong \textbf{38.7--41.8 giây} ($\sim$22\,ms/câu theo lô), nhanh hơn \textbf{3.5$\times$} so với \texttt{ViT5-large} (131--146 giây) trong khi chênh lệch WER chỉ 0.02 điểm \%.
+  \item \textbf{Đối chiếu với bảng cũ bị data leak:} Bảng \texttt{beam\_ablation} cũ ghi nhận WER 1.10--1.12\% và BLEU 98.08--98.19\% do huấn luyện trùng lặp trên tập test. Kết quả kiểm chứng không data leak thực tế là \textbf{WER 1.81--1.86\%} và \textbf{BLEU 96.80--97.02\%} — phản ánh trung thực năng lực tổng quát hóa trên câu mới.
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------------------------
+\subsection{Tổng hợp Khuyến nghị Lựa chọn Mô hình \& Lưu ý Triển khai}
+
+\begin{table}[htbp]
+\centering
+\caption{Khuyến nghị lựa chọn kiến trúc Text-to-Gloss theo kịch bản ứng dụng dựa trên kết quả thực nghiệm không data leak.}
+\label{tab:recommendations}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Kịch bản ứng dụng} & \textbf{Mô hình đề xuất} & \textbf{Cơ sở thực nghiệm \& Ghi chú triển khai} \\
+\midrule
+\textbf{Triển khai thực tế / Thời gian thực (khuyên dùng)} & \textbf{ViT5-base} ($b = 5$ hoặc $b = 7$) & Đạt WER 1.83--1.86\%, BLEU 96.80--96.83\%, ROUGE-L 99.07\% trên VSL-10K; VRAM thấp (4.45\,GB), suy luận nhanh hơn 3.5$\times$ so với ViT5-large; đồng thời mạnh nhất khi fine-tune low-resource trên VSL-1k3 (WER 45.87\%, BLEU 42.57\%). \\
+\rowcolor{RowStripe}
+\textbf{Độ chính xác In-Domain tối đa} & \textbf{ViT5-large} ($b = 7$) & Đạt WER thấp nhất (\textbf{1.81\%}) và BLEU cao nhất (\textbf{97.02\%}) trên VSL-10K; dẫn đầu ROUGE-1/2/L trên cross-domain VSL-1k3 (88.42\% / 65.67\% / 75.99\%). Cần \texttt{bf16} + \texttt{gradient\_checkpointing}. \\
+\textbf{Tổng quát hóa Cross-Domain (Zero-Shot)} & \textbf{BARTpho-syllable} hoặc \textbf{ViT5-large} & \texttt{BARTpho-syllable} đạt WER thấp nhất (58.64\%) và BLEU cao nhất (32.21\%) khi dịch sang miền VSL-1k3 chưa từng thấy; không cần tiền tố (\texttt{prefix=""}). \\
+\rowcolor{RowStripe}
+\textbf{Lưu ý bắt buộc khi suy luận} & Mọi mô hình Transformer & Luôn đặt \texttt{clean\_up\_tokenization\_spaces=False} (tránh dính dấu câu làm tăng WER $\sim$24 điểm \%), dùng \texttt{use\_fast=False} cho tokenizer SentencePiece của ViT5, và giữ tiền tố \texttt{"sign-grammar: "} đúng như lúc huấn luyện ViT5. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{4pt}
+\noindent{\footnotesize\sffamily\color{MutedText}\textbf{Nguồn dữ liệu đối chiếu:} Toàn bộ tệp dự đoán CSV, trọng số tốt nhất, kịch bản chia tập và tổng hợp JSON/CSV (\texttt{leakfree\_master\_summary.json}, \texttt{leakfree\_master\_summary.csv}) được lưu tại \texttt{data/splits\_leakfree/} và \texttt{data/benchmarks/}.}
+
+\end{document}

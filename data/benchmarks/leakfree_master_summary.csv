@@ -1,0 +1,31 @@
+benchmark,model_key,model,n_samples,vi_WER,vi_BLEU,vi_ROUGE1,vi_ROUGE2,vi_ROUGEL,norm_WER,norm_BLEU
+vsl10k_indomain,vit5_large,ViT5-large (`VietAI/vit5-large`),1871,1.84,96.98,99.13,98.31,99.01,1.86,91.81
+vsl10k_indomain,vit5_base,ViT5-base (`VietAI/vit5-base`),1871,1.86,96.8,99.21,98.37,99.07,1.82,91.76
+vsl10k_indomain,bartpho_word,BARTpho-word (`vinai/bartpho-word`),1871,2.32,95.99,99.08,98.11,98.89,2.35,91.14
+vsl10k_indomain,bartpho_syllable,BARTpho-syllable (`vinai/bartpho-syllable`),1871,2.47,95.87,98.95,97.83,98.76,2.52,90.51
+vsl10k_indomain,phobert2phobert,PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`),1871,4.75,90.97,97.17,95.01,97.02,5.08,86.52
+vsl10k_indomain,seq2seq_bigru,BiGRU + Attention Seq2Seq (scratch),1871,13.98,73.98,91.45,86.28,91.09,15.53,70.3
+vsl10k_to_1k3_dedup_space,vit5_large,ViT5-large (`VietAI/vit5-large`),717,59.31,31.75,88.42,65.67,75.99,49.7,31.88
+vsl10k_to_1k3_dedup_space,vit5_base,ViT5-base (`VietAI/vit5-base`),717,68.44,29.22,88.01,65.5,75.67,58.79,31.8
+vsl10k_to_1k3_dedup_space,bartpho_word,BARTpho-word (`vinai/bartpho-word`),717,62.38,30.28,87.38,64.62,75.05,52.77,30.91
+vsl10k_to_1k3_dedup_space,bartpho_syllable,BARTpho-syllable (`vinai/bartpho-syllable`),717,58.64,32.21,88.2,65.31,75.63,50.03,31.54
+vsl10k_to_1k3_dedup_space,phobert2phobert,PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`),717,71.46,22.42,80.65,56.68,69.5,61.57,24.1
+vsl10k_to_1k3_dedup_space,seq2seq_bigru,BiGRU + Attention Seq2Seq (scratch),717,74.12,16.34,72.55,47.54,63.05,64.91,19.12
+vsl10k_to_1k3_raw1241_space,vit5_large,ViT5-large (`VietAI/vit5-large`),1241,59.19,32.22,87.8,65.56,75.96,49.29,32.43
+vsl10k_to_1k3_raw1241_space,vit5_base,ViT5-base (`VietAI/vit5-base`),1241,72.63,28.79,87.4,65.63,75.64,62.78,32.7
+vsl10k_to_1k3_raw1241_space,bartpho_word,BARTpho-word (`vinai/bartpho-word`),1241,62.79,30.72,86.84,64.66,75.1,52.96,31.52
+vsl10k_to_1k3_raw1241_space,bartpho_syllable,BARTpho-syllable (`vinai/bartpho-syllable`),1241,58.62,32.54,87.64,65.34,75.66,49.77,32.05
+vsl10k_to_1k3_raw1241_space,phobert2phobert,PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`),1241,72.23,22.63,80.18,56.45,69.32,62.15,24.24
+vsl10k_to_1k3_raw1241_space,seq2seq_bigru,BiGRU + Attention Seq2Seq (scratch),1241,74.16,17.08,72.12,47.29,62.71,65.19,19.42
+vsl1k3_indomain_native,vit5_large,ViT5-large (`VietAI/vit5-large`),143,55.45,28.78,87.08,71.85,79.32,55.32,29.49
+vsl1k3_indomain_native,vit5_base,ViT5-base (`VietAI/vit5-base`),143,51.95,32.11,86.12,71.46,79.35,51.69,32.21
+vsl1k3_indomain_native,bartpho_word,BARTpho-word (`vinai/bartpho-word`),143,68.31,23.17,84.65,67.28,77.37,67.92,25.22
+vsl1k3_indomain_native,bartpho_syllable,BARTpho-syllable (`vinai/bartpho-syllable`),143,62.6,24.62,81.96,60.58,74.25,62.47,24.83
+vsl1k3_indomain_native,phobert2phobert,PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`),143,85.97,5.5,49.24,28.01,44.05,85.97,9.31
+vsl1k3_indomain_native,seq2seq_bigru,BiGRU + Attention Seq2Seq (scratch),143,82.99,5.22,40.9,20.64,38.18,82.73,8.86
+vsl1k3_indomain_space,vit5_large,ViT5-large (`VietAI/vit5-large`),143,47.44,41.34,87.08,71.85,79.32,47.13,42.14
+vsl1k3_indomain_space,vit5_base,ViT5-base (`VietAI/vit5-base`),143,45.87,42.57,86.12,71.46,79.35,45.66,42.19
+vsl1k3_indomain_space,bartpho_word,BARTpho-word (`vinai/bartpho-word`),143,49.63,37.73,84.65,67.28,77.37,49.32,36.63
+vsl1k3_indomain_space,bartpho_syllable,BARTpho-syllable (`vinai/bartpho-syllable`),143,53.92,30.58,81.96,60.58,74.25,53.92,29.81
+vsl1k3_indomain_space,phobert2phobert,PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`),143,83.49,6.93,49.24,28.01,44.05,83.28,10.7
+vsl1k3_indomain_space,seq2seq_bigru,BiGRU + Attention Seq2Seq (scratch),143,84.01,6.18,40.9,20.64,38.18,83.8,9.98

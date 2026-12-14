@@ -1,0 +1,1083 @@
+{
+  "audit": {
+    "seed": 42,
+    "vsl10k": {
+      "raw_total_rows": 10000,
+      "dropped_empty_rows": 0,
+      "valid_rows": 10000,
+      "unique_group_keys": 9355,
+      "duplicates_removed": 645,
+      "conflicting_input_groups_resolved": 23,
+      "cross_corpus_overlaps_removed": 3,
+      "cross_corpus_overlap_keys": [
+        "cha nào con nấy",
+        "có đau không",
+        "vâng tôi biết"
+      ],
+      "final_clean_unique_pairs": 9352,
+      "splits": {
+        "train": 6733,
+        "val": 748,
+        "test": 1871
+      },
+      "naive_80_20_duplicate_leak_test_rows": 197,
+      "naive_80_20_duplicate_leak_pct": 9.85
+    },
+    "vsl1k3": {
+      "raw_total_rows": 1266,
+      "dropped_empty_rows": 25,
+      "valid_rows": 1241,
+      "unique_group_keys": 717,
+      "duplicates_removed": 524,
+      "conflicting_input_groups_resolved": 1,
+      "splits": {
+        "eval_dedup_strict": 717,
+        "eval_raw_valid": 1241,
+        "train": 502,
+        "val": 72,
+        "test": 143
+      }
+    },
+    "leakage_checks": {
+      "vsl10k_train_val_overlap": 0,
+      "vsl10k_train_test_overlap": 0,
+      "vsl10k_val_test_overlap": 0,
+      "vsl1k3_train_val_overlap": 0,
+      "vsl1k3_train_test_overlap": 0,
+      "vsl1k3_val_test_overlap": 0,
+      "cross_corpus_vsl10k_vsl1k3_overlap": 0
+    }
+  },
+  "vsl10k_indomain": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "params_m": 791.3,
+      "best_epoch": 3.0,
+      "epochs_completed": 6.0,
+      "best_val_loss": 0.094248,
+      "train_min": 126.2,
+      "peak_vram_gb": 7.62,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.84,
+        "BLEU": 96.98,
+        "ROUGE-1": 99.13,
+        "ROUGE-2": 98.31,
+        "ROUGE-L": 99.01
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.86,
+        "BLEU": 91.81,
+        "ROUGE-1": 99.07,
+        "ROUGE-2": 97.67,
+        "ROUGE-L": 98.93
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "params_m": 226.0,
+      "best_epoch": 4.0,
+      "epochs_completed": 7.0,
+      "best_val_loss": 0.106685,
+      "train_min": 26.2,
+      "peak_vram_gb": 4.45,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.86,
+        "BLEU": 96.8,
+        "ROUGE-1": 99.21,
+        "ROUGE-2": 98.37,
+        "ROUGE-L": 99.07
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.82,
+        "BLEU": 91.76,
+        "ROUGE-1": 99.13,
+        "ROUGE-2": 97.7,
+        "ROUGE-L": 98.99
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "params_m": 420.4,
+      "best_epoch": 4.0,
+      "epochs_completed": 7.0,
+      "best_val_loss": 0.097993,
+      "train_min": 24.5,
+      "peak_vram_gb": 7.85,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 2.32,
+        "BLEU": 95.99,
+        "ROUGE-1": 99.08,
+        "ROUGE-2": 98.11,
+        "ROUGE-L": 98.89
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 2.35,
+        "BLEU": 91.14,
+        "ROUGE-1": 98.99,
+        "ROUGE-2": 97.35,
+        "ROUGE-L": 98.8
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "params_m": 395.8,
+      "best_epoch": 6.0,
+      "epochs_completed": 9.0,
+      "best_val_loss": 0.096403,
+      "train_min": 31.3,
+      "peak_vram_gb": 7.39,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 2.47,
+        "BLEU": 95.87,
+        "ROUGE-1": 98.95,
+        "ROUGE-2": 97.83,
+        "ROUGE-L": 98.76
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 2.52,
+        "BLEU": 90.51,
+        "ROUGE-1": 98.86,
+        "ROUGE-2": 96.94,
+        "ROUGE-L": 98.69
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "params_m": 298.4,
+      "best_epoch": 12.0,
+      "epochs_completed": 15.0,
+      "best_val_loss": 0.396348,
+      "train_min": 58.8,
+      "peak_vram_gb": 5.57,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 4.75,
+        "BLEU": 90.97,
+        "ROUGE-1": 97.17,
+        "ROUGE-2": 95.01,
+        "ROUGE-L": 97.02
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 5.08,
+        "BLEU": 86.52,
+        "ROUGE-1": 96.78,
+        "ROUGE-2": 93.41,
+        "ROUGE-L": 96.66
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "params_m": 14.2,
+      "best_epoch": 8,
+      "epochs_completed": 18,
+      "best_val_loss": 1.246695,
+      "train_min": 3.1,
+      "peak_vram_gb": 0.95,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 13.98,
+        "BLEU": 73.98,
+        "ROUGE-1": 91.45,
+        "ROUGE-2": 86.28,
+        "ROUGE-L": 91.09
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 15.53,
+        "BLEU": 70.3,
+        "ROUGE-1": 90.71,
+        "ROUGE-2": 82.69,
+        "ROUGE-L": 90.53
+      }
+    }
+  ],
+  "vsl10k_to_1k3_dedup_space": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "best_epoch": 3.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 59.31,
+        "BLEU": 31.75,
+        "ROUGE-1": 88.42,
+        "ROUGE-2": 65.67,
+        "ROUGE-L": 75.99
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 49.7,
+        "BLEU": 31.88,
+        "ROUGE-1": 87.22,
+        "ROUGE-2": 49.27,
+        "ROUGE-L": 73.67
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 68.44,
+        "BLEU": 29.22,
+        "ROUGE-1": 88.01,
+        "ROUGE-2": 65.5,
+        "ROUGE-L": 75.67
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 58.79,
+        "BLEU": 31.8,
+        "ROUGE-1": 86.78,
+        "ROUGE-2": 49.21,
+        "ROUGE-L": 73.33
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 62.38,
+        "BLEU": 30.28,
+        "ROUGE-1": 87.38,
+        "ROUGE-2": 64.62,
+        "ROUGE-L": 75.05
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 52.77,
+        "BLEU": 30.91,
+        "ROUGE-1": 86.12,
+        "ROUGE-2": 48.27,
+        "ROUGE-L": 72.7
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "best_epoch": 6.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 58.64,
+        "BLEU": 32.21,
+        "ROUGE-1": 88.2,
+        "ROUGE-2": 65.31,
+        "ROUGE-L": 75.63
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 50.03,
+        "BLEU": 31.54,
+        "ROUGE-1": 87.0,
+        "ROUGE-2": 48.58,
+        "ROUGE-L": 73.29
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "best_epoch": 12.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 71.46,
+        "BLEU": 22.42,
+        "ROUGE-1": 80.65,
+        "ROUGE-2": 56.68,
+        "ROUGE-L": 69.5
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 61.57,
+        "BLEU": 24.1,
+        "ROUGE-1": 78.06,
+        "ROUGE-2": 40.21,
+        "ROUGE-L": 66.52
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "best_epoch": 8,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 74.12,
+        "BLEU": 16.34,
+        "ROUGE-1": 72.55,
+        "ROUGE-2": 47.54,
+        "ROUGE-L": 63.05
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 64.91,
+        "BLEU": 19.12,
+        "ROUGE-1": 68.27,
+        "ROUGE-2": 32.05,
+        "ROUGE-L": 59.69
+      }
+    }
+  ],
+  "vsl10k_to_1k3_dedup_raw_underscore": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "best_epoch": 3.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 98.86,
+        "BLEU": 13.26,
+        "ROUGE-1": 88.42,
+        "ROUGE-2": 65.67,
+        "ROUGE-L": 75.99
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 86.01,
+        "BLEU": 17.81,
+        "ROUGE-1": 87.22,
+        "ROUGE-2": 49.27,
+        "ROUGE-L": 73.67
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 109.56,
+        "BLEU": 12.65,
+        "ROUGE-1": 88.01,
+        "ROUGE-2": 65.5,
+        "ROUGE-L": 75.67
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 96.73,
+        "BLEU": 18.02,
+        "ROUGE-1": 86.78,
+        "ROUGE-2": 49.21,
+        "ROUGE-L": 73.33
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 101.57,
+        "BLEU": 12.75,
+        "ROUGE-1": 87.38,
+        "ROUGE-2": 64.62,
+        "ROUGE-L": 75.05
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 88.71,
+        "BLEU": 17.36,
+        "ROUGE-1": 86.12,
+        "ROUGE-2": 48.27,
+        "ROUGE-L": 72.7
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "best_epoch": 6.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 95.75,
+        "BLEU": 13.72,
+        "ROUGE-1": 88.2,
+        "ROUGE-2": 65.31,
+        "ROUGE-L": 75.63
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 84.36,
+        "BLEU": 17.76,
+        "ROUGE-1": 87.0,
+        "ROUGE-2": 48.58,
+        "ROUGE-L": 73.29
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "best_epoch": 12.0,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 107.01,
+        "BLEU": 9.91,
+        "ROUGE-1": 80.65,
+        "ROUGE-2": 56.68,
+        "ROUGE-L": 69.5
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 93.87,
+        "BLEU": 14.21,
+        "ROUGE-1": 78.06,
+        "ROUGE-2": 40.21,
+        "ROUGE-L": 66.52
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "best_epoch": 8,
+      "vietnamese": {
+        "n_samples": 717,
+        "WER": 101.43,
+        "BLEU": 7.86,
+        "ROUGE-1": 72.55,
+        "ROUGE-2": 47.54,
+        "ROUGE-L": 63.05
+      },
+      "normalized": {
+        "n_samples": 717,
+        "WER": 88.85,
+        "BLEU": 12.47,
+        "ROUGE-1": 68.27,
+        "ROUGE-2": 32.05,
+        "ROUGE-L": 59.69
+      }
+    }
+  ],
+  "vsl10k_to_1k3_raw1241_space": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "best_epoch": 3.0,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 59.19,
+        "BLEU": 32.22,
+        "ROUGE-1": 87.8,
+        "ROUGE-2": 65.56,
+        "ROUGE-L": 75.96
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 49.29,
+        "BLEU": 32.43,
+        "ROUGE-1": 86.48,
+        "ROUGE-2": 49.13,
+        "ROUGE-L": 73.48
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 72.63,
+        "BLEU": 28.79,
+        "ROUGE-1": 87.4,
+        "ROUGE-2": 65.63,
+        "ROUGE-L": 75.64
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 62.78,
+        "BLEU": 32.7,
+        "ROUGE-1": 85.94,
+        "ROUGE-2": 49.45,
+        "ROUGE-L": 73.16
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 62.79,
+        "BLEU": 30.72,
+        "ROUGE-1": 86.84,
+        "ROUGE-2": 64.66,
+        "ROUGE-L": 75.1
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 52.96,
+        "BLEU": 31.52,
+        "ROUGE-1": 85.42,
+        "ROUGE-2": 48.37,
+        "ROUGE-L": 72.61
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "best_epoch": 6.0,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 58.62,
+        "BLEU": 32.54,
+        "ROUGE-1": 87.64,
+        "ROUGE-2": 65.34,
+        "ROUGE-L": 75.66
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 49.77,
+        "BLEU": 32.05,
+        "ROUGE-1": 86.27,
+        "ROUGE-2": 48.65,
+        "ROUGE-L": 73.2
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "best_epoch": 12.0,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 72.23,
+        "BLEU": 22.63,
+        "ROUGE-1": 80.18,
+        "ROUGE-2": 56.45,
+        "ROUGE-L": 69.32
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 62.15,
+        "BLEU": 24.24,
+        "ROUGE-1": 77.18,
+        "ROUGE-2": 39.65,
+        "ROUGE-L": 66.02
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "best_epoch": 8,
+      "vietnamese": {
+        "n_samples": 1241,
+        "WER": 74.16,
+        "BLEU": 17.08,
+        "ROUGE-1": 72.12,
+        "ROUGE-2": 47.29,
+        "ROUGE-L": 62.71
+      },
+      "normalized": {
+        "n_samples": 1241,
+        "WER": 65.19,
+        "BLEU": 19.42,
+        "ROUGE-1": 67.37,
+        "ROUGE-2": 31.8,
+        "ROUGE-L": 59.21
+      }
+    }
+  ],
+  "vsl10k_beam_ablation_vit5_large": [
+    {
+      "beam": 1,
+      "infer_sec": 131.04,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.86,
+        "BLEU": 96.94,
+        "ROUGE-1": 99.17,
+        "ROUGE-2": 98.33,
+        "ROUGE-L": 99.0
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.89,
+        "BLEU": 91.8,
+        "ROUGE-1": 99.1,
+        "ROUGE-2": 97.67,
+        "ROUGE-L": 98.93
+      }
+    },
+    {
+      "beam": 3,
+      "infer_sec": 142.19,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.95,
+        "BLEU": 96.9,
+        "ROUGE-1": 99.09,
+        "ROUGE-2": 98.23,
+        "ROUGE-L": 98.94
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.96,
+        "BLEU": 91.61,
+        "ROUGE-1": 99.03,
+        "ROUGE-2": 97.56,
+        "ROUGE-L": 98.88
+      }
+    },
+    {
+      "beam": 5,
+      "infer_sec": 145.14,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.84,
+        "BLEU": 96.98,
+        "ROUGE-1": 99.13,
+        "ROUGE-2": 98.31,
+        "ROUGE-L": 99.01
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.86,
+        "BLEU": 91.81,
+        "ROUGE-1": 99.07,
+        "ROUGE-2": 97.67,
+        "ROUGE-L": 98.93
+      }
+    },
+    {
+      "beam": 7,
+      "infer_sec": 142.12,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.81,
+        "BLEU": 97.02,
+        "ROUGE-1": 99.15,
+        "ROUGE-2": 98.34,
+        "ROUGE-L": 99.02
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.82,
+        "BLEU": 91.87,
+        "ROUGE-1": 99.09,
+        "ROUGE-2": 97.7,
+        "ROUGE-L": 98.96
+      }
+    },
+    {
+      "beam": 10,
+      "infer_sec": 145.92,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.83,
+        "BLEU": 96.98,
+        "ROUGE-1": 99.17,
+        "ROUGE-2": 98.34,
+        "ROUGE-L": 99.01
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.85,
+        "BLEU": 91.86,
+        "ROUGE-1": 99.11,
+        "ROUGE-2": 97.7,
+        "ROUGE-L": 98.95
+      }
+    }
+  ],
+  "vsl10k_beam_ablation_vit5_base": [
+    {
+      "beam": 1,
+      "infer_sec": 38.71,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.88,
+        "BLEU": 96.78,
+        "ROUGE-1": 99.18,
+        "ROUGE-2": 98.33,
+        "ROUGE-L": 99.03
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.88,
+        "BLEU": 91.73,
+        "ROUGE-1": 99.09,
+        "ROUGE-2": 97.66,
+        "ROUGE-L": 98.95
+      }
+    },
+    {
+      "beam": 3,
+      "infer_sec": 41.82,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.89,
+        "BLEU": 96.76,
+        "ROUGE-1": 99.21,
+        "ROUGE-2": 98.37,
+        "ROUGE-L": 99.06
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.85,
+        "BLEU": 91.71,
+        "ROUGE-1": 99.12,
+        "ROUGE-2": 97.68,
+        "ROUGE-L": 98.98
+      }
+    },
+    {
+      "beam": 5,
+      "infer_sec": 41.0,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.86,
+        "BLEU": 96.8,
+        "ROUGE-1": 99.21,
+        "ROUGE-2": 98.37,
+        "ROUGE-L": 99.07
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.82,
+        "BLEU": 91.76,
+        "ROUGE-1": 99.13,
+        "ROUGE-2": 97.7,
+        "ROUGE-L": 98.99
+      }
+    },
+    {
+      "beam": 7,
+      "infer_sec": 40.66,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.83,
+        "BLEU": 96.83,
+        "ROUGE-1": 99.19,
+        "ROUGE-2": 98.35,
+        "ROUGE-L": 99.04
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.81,
+        "BLEU": 91.75,
+        "ROUGE-1": 99.12,
+        "ROUGE-2": 97.69,
+        "ROUGE-L": 98.97
+      }
+    },
+    {
+      "beam": 10,
+      "infer_sec": 41.84,
+      "vietnamese": {
+        "n_samples": 1871,
+        "WER": 1.85,
+        "BLEU": 96.82,
+        "ROUGE-1": 99.18,
+        "ROUGE-2": 98.33,
+        "ROUGE-L": 99.03
+      },
+      "normalized": {
+        "n_samples": 1871,
+        "WER": 1.84,
+        "BLEU": 91.73,
+        "ROUGE-1": 99.11,
+        "ROUGE-2": 97.67,
+        "ROUGE-L": 98.96
+      }
+    }
+  ],
+  "vsl1k3_indomain_native": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "params_m": 791.3,
+      "best_epoch": 4.0,
+      "epochs_completed": 9.0,
+      "best_val_loss": 1.12971,
+      "train_min": 19.5,
+      "peak_vram_gb": 7.73,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 55.45,
+        "BLEU": 28.78,
+        "ROUGE-1": 87.08,
+        "ROUGE-2": 71.85,
+        "ROUGE-L": 79.32
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 55.32,
+        "BLEU": 29.49,
+        "ROUGE-1": 86.08,
+        "ROUGE-2": 59.49,
+        "ROUGE-L": 77.84
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "params_m": 226.0,
+      "best_epoch": 5.0,
+      "epochs_completed": 10.0,
+      "best_val_loss": 1.33725,
+      "train_min": 7.6,
+      "peak_vram_gb": 4.99,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 51.95,
+        "BLEU": 32.11,
+        "ROUGE-1": 86.12,
+        "ROUGE-2": 71.46,
+        "ROUGE-L": 79.35
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 51.69,
+        "BLEU": 32.21,
+        "ROUGE-1": 84.51,
+        "ROUGE-2": 60.24,
+        "ROUGE-L": 77.43
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "params_m": 420.4,
+      "best_epoch": 2.0,
+      "epochs_completed": 7.0,
+      "best_val_loss": 1.712276,
+      "train_min": 8.2,
+      "peak_vram_gb": 7.85,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 68.31,
+        "BLEU": 23.17,
+        "ROUGE-1": 84.65,
+        "ROUGE-2": 67.28,
+        "ROUGE-L": 77.37
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 67.92,
+        "BLEU": 25.22,
+        "ROUGE-1": 82.58,
+        "ROUGE-2": 54.65,
+        "ROUGE-L": 74.67
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "params_m": 395.8,
+      "best_epoch": 5.0,
+      "epochs_completed": 10.0,
+      "best_val_loss": 1.156762,
+      "train_min": 10.7,
+      "peak_vram_gb": 7.81,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 62.6,
+        "BLEU": 24.62,
+        "ROUGE-1": 81.96,
+        "ROUGE-2": 60.58,
+        "ROUGE-L": 74.25
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 62.47,
+        "BLEU": 24.83,
+        "ROUGE-1": 72.24,
+        "ROUGE-2": 43.03,
+        "ROUGE-L": 65.15
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "params_m": 298.4,
+      "best_epoch": 16.0,
+      "epochs_completed": 21.0,
+      "best_val_loss": 4.902775,
+      "train_min": 18.9,
+      "peak_vram_gb": 5.57,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 85.97,
+        "BLEU": 5.5,
+        "ROUGE-1": 49.24,
+        "ROUGE-2": 28.01,
+        "ROUGE-L": 44.05
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 85.97,
+        "BLEU": 9.31,
+        "ROUGE-1": 41.54,
+        "ROUGE-2": 16.45,
+        "ROUGE-L": 37.23
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "params_m": 8.8,
+      "best_epoch": 5,
+      "epochs_completed": 20,
+      "best_val_loss": 5.490864,
+      "train_min": 0.5,
+      "peak_vram_gb": 0.56,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 82.99,
+        "BLEU": 5.22,
+        "ROUGE-1": 40.9,
+        "ROUGE-2": 20.64,
+        "ROUGE-L": 38.18
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 82.73,
+        "BLEU": 8.86,
+        "ROUGE-1": 32.64,
+        "ROUGE-2": 12.52,
+        "ROUGE-L": 31.61
+      }
+    }
+  ],
+  "vsl1k3_indomain_space": [
+    {
+      "key": "vit5_large",
+      "model": "ViT5-large (`VietAI/vit5-large`)",
+      "best_epoch": 4.0,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 47.44,
+        "BLEU": 41.34,
+        "ROUGE-1": 87.08,
+        "ROUGE-2": 71.85,
+        "ROUGE-L": 79.32
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 47.13,
+        "BLEU": 42.14,
+        "ROUGE-1": 86.08,
+        "ROUGE-2": 59.49,
+        "ROUGE-L": 77.84
+      }
+    },
+    {
+      "key": "vit5_base",
+      "model": "ViT5-base (`VietAI/vit5-base`)",
+      "best_epoch": 5.0,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 45.87,
+        "BLEU": 42.57,
+        "ROUGE-1": 86.12,
+        "ROUGE-2": 71.46,
+        "ROUGE-L": 79.35
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 45.66,
+        "BLEU": 42.19,
+        "ROUGE-1": 84.51,
+        "ROUGE-2": 60.24,
+        "ROUGE-L": 77.43
+      }
+    },
+    {
+      "key": "bartpho_word",
+      "model": "BARTpho-word (`vinai/bartpho-word`)",
+      "best_epoch": 2.0,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 49.63,
+        "BLEU": 37.73,
+        "ROUGE-1": 84.65,
+        "ROUGE-2": 67.28,
+        "ROUGE-L": 77.37
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 49.32,
+        "BLEU": 36.63,
+        "ROUGE-1": 82.58,
+        "ROUGE-2": 54.65,
+        "ROUGE-L": 74.67
+      }
+    },
+    {
+      "key": "bartpho_syllable",
+      "model": "BARTpho-syllable (`vinai/bartpho-syllable`)",
+      "best_epoch": 5.0,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 53.92,
+        "BLEU": 30.58,
+        "ROUGE-1": 81.96,
+        "ROUGE-2": 60.58,
+        "ROUGE-L": 74.25
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 53.92,
+        "BLEU": 29.81,
+        "ROUGE-1": 72.24,
+        "ROUGE-2": 43.03,
+        "ROUGE-L": 65.15
+      }
+    },
+    {
+      "key": "phobert2phobert",
+      "model": "PhoBERT2PhoBERT (`sup-SimCSE-phobert-base`)",
+      "best_epoch": 16.0,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 83.49,
+        "BLEU": 6.93,
+        "ROUGE-1": 49.24,
+        "ROUGE-2": 28.01,
+        "ROUGE-L": 44.05
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 83.28,
+        "BLEU": 10.7,
+        "ROUGE-1": 41.54,
+        "ROUGE-2": 16.45,
+        "ROUGE-L": 37.23
+      }
+    },
+    {
+      "key": "seq2seq_bigru",
+      "model": "BiGRU + Attention Seq2Seq (scratch)",
+      "best_epoch": 5,
+      "vietnamese": {
+        "n_samples": 143,
+        "WER": 84.01,
+        "BLEU": 6.18,
+        "ROUGE-1": 40.9,
+        "ROUGE-2": 20.64,
+        "ROUGE-L": 38.18
+      },
+      "normalized": {
+        "n_samples": 143,
+        "WER": 83.8,
+        "BLEU": 9.98,
+        "ROUGE-1": 32.64,
+        "ROUGE-2": 12.52,
+        "ROUGE-L": 31.61
+      }
+    }
+  ]
+}

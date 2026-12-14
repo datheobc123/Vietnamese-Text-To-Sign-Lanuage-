@@ -115,15 +115,17 @@ def evaluate_csv(
     ref_col: Optional[str] = None,
     pred_col: Optional[str] = None,
     mode: str = "vietnamese",
+    space_norm: bool = False,
 ) -> Dict[str, float]:
     df = pd.read_csv(csv_path)
     r_col, p_col = detect_columns(df, ref_col=ref_col, pred_col=pred_col)
     sub = df[[r_col, p_col]].dropna()
-    return compute_metrics(
-        sub[r_col].astype(str).tolist(),
-        sub[p_col].astype(str).tolist(),
-        mode=mode,
-    )
+    refs = sub[r_col].astype(str).tolist()
+    preds = sub[p_col].astype(str).tolist()
+    if space_norm:
+        refs = [r.replace("_", " ") for r in refs]
+        preds = [p.replace("_", " ") for p in preds]
+    return compute_metrics(refs, preds, mode=mode)
 
 
 def main() -> int:
@@ -138,10 +140,21 @@ def main() -> int:
     parser.add_argument("--ref-col", type=str, default=None)
     parser.add_argument("--pred-col", type=str, default=None)
     parser.add_argument("--mode", type=str, default="vietnamese", choices=["vietnamese", "normalized"])
+    parser.add_argument(
+        "--space-norm",
+        action="store_true",
+        help="Replace underscores '_' with spaces before scoring (aligns VSL-1k3 compound tokens with VSL-10K).",
+    )
     args = parser.parse_args()
 
     if args.csv:
-        res = evaluate_csv(args.csv, ref_col=args.ref_col, pred_col=args.pred_col, mode=args.mode)
+        res = evaluate_csv(
+            args.csv,
+            ref_col=args.ref_col,
+            pred_col=args.pred_col,
+            mode=args.mode,
+            space_norm=args.space_norm,
+        )
         print(f"=== Evaluation ({args.mode}): {args.csv.name} (N={res['n_samples']}) ===")
         print(f"WER     : {res['WER'] * 100:.2f}%")
         print(f"BLEU    : {res['BLEU'] * 100:.2f}%")
@@ -154,11 +167,17 @@ def main() -> int:
     if not csv_files:
         raise FileNotFoundError(f"No .csv files found in {args.benchmark_dir}")
 
-    print(f"## Text-to-Gloss Benchmark Summary (`{args.benchmark_dir}`, mode=`{args.mode}`)\n")
+    print(f"## Text-to-Gloss Benchmark Summary (`{args.benchmark_dir}`, mode=`{args.mode}`, space_norm=`{args.space_norm}`)\n")
     print("| Experiment | Samples | WER (%) ↓ | BLEU (%) ↑ | ROUGE-1 (%) ↑ | ROUGE-2 (%) ↑ | ROUGE-L (%) ↑ |")
     print("| :--- | ---: | ---: | ---: | ---: | ---: | ---: |")
     for f in csv_files:
-        res = evaluate_csv(f, ref_col=args.ref_col, pred_col=args.pred_col, mode=args.mode)
+        res = evaluate_csv(
+            f,
+            ref_col=args.ref_col,
+            pred_col=args.pred_col,
+            mode=args.mode,
+            space_norm=args.space_norm,
+        )
         print(
             f"| {f.stem} | {res['n_samples']} | "
             f"{res['WER'] * 100:.2f} | {res['BLEU'] * 100:.2f} | "

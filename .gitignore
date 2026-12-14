@@ -33,12 +33,14 @@ output/
 tmp/
 *.log
 
-# Large Deep Learning Weights (Use external storage / Git LFS)
+# Large Deep Learning Weights (Use external storage / Google Drive)
 *.bin
 *.safetensors
 *.pt
 *.ckpt
 *.h5
+models/*
+!models/vit5_sign_grammar/
 models/vit5_sign_grammar/*
 !models/vit5_sign_grammar/.gitkeep
 

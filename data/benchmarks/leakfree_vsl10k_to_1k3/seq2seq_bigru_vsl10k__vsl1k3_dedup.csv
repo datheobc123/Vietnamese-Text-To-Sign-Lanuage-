@@ -1,0 +1,718 @@
+input,output,prediction
+mẹ cô ấy,cô ấy mẹ,mẹ cô cô .
+mẹ của cô ấy,mẹ cô ấy,mẹ cô cô .
+quyển sách này,quyển sách này,quyển sách sách này .
+ba giáo viên,giáo_viên 3,ba giáo_viên .
+nho xanh,nho xanh,nho xanh .
+không ăn,ăn không,ăn không
+thích ăn,ăn thích,thích ăn .
+giáo viên thích nho,giáo_viên nho thích,giáo_viên thích thích .
+giáo viên thích những quả nho xanh,giáo_viên nho xanh thích,giáo_viên thích quả quả xanh .
+giáo viên ăn quả cóc xanh,giáo_viên cóc xanh ăn,giáo_viên ăn quả cóc xanh .
+giáo viên ăn quả chuối xanh,giáo_viên chuối xanh ăn,giáo_viên ăn quả . xanh .
+ai thích nho,nho thích ai,thích thích thích .
+bao nhiêu giáo viên thích nho,nho thích giáo_viên bao_nhiêu,bao nhiêu giáo_viên thích thích .
+giáo viên thích gì,giáo_viên thích gì,giáo_viên thích thích thích .
+giáo viên thích bao nhiêu loại nho,giáo_viên loại nho thích bao_nhiêu,giáo_viên thích bao nhiêu loại .
+giáo viên đã ăn mấy quả nho,giáo_viên nho ăn mấy,giáo_viên ăn mấy quả .
+bạn ăn sáng lúc mấy giờ,bạn ăn sáng giờ mấy,bạn ăn sáng lúc giờ mấy
+tôi ăn sáng lúc 6 giờ,tôi sáng ăn giờ 6,tôi ăn sáng lúc 6 giờ .
+em gái tôi ít khi thăm viếng họ hàng,em_gái tôi họ_hàng thăm_viếng ít,em gái tôi ít khi thăm thăm họ .
+dưa hấu và chuối có cách ăn khác nhau,dưa_hấu chuối ăn khác_nhau,ngày mai và ngày có cách ăn khác nhau .
+tôi thương mẹ nhất,tôi mẹ thương nhất,tôi mẹ mẹ nhất .
+khi có nhiều mây đen thì sẽ có lũ lụt,khi mây đen nhiều thì lũ_lụt có,"khi có nhiều mây đen , có ."
+khi trời mưa tạnh thì sẽ có cầu vòng,khi mưa tạnh cầu vòng có,khi trời mưa nước có có cầu gì
+anh tôi đánh ông bình,anh tôi Bình đánh,anh tôi đánh ông bình .
+ông bình bị anh tôi đánh,anh tôi Bình đánh,ông bình anh tôi đánh .
+cuốn sách đặt trên tập nhạc,tập nhạc cuốn sách trên,cuốn sách đặt trên tập nhạc .
+ra lấy áo quần vào đi con,ra áo_quần lấy,ra lấy áo quần vào đi vào .
+con đã cất áo quần vào chưa,con áo_quần cất chưa,con cất áo quần vào chưa .
+sắp mưa rồi đấy,mưa sắp,sắp mưa rồi đấy .
+tập nhạc đặt dưới cuốn sách,cuốn sách tập nhạc dưới,tập nhạc đặt dưới cuốn sách .
+trời sắp mưa đến nơi rồi kìa,mưa sắp,trời sắp mưa đến nơi rồi .
+"Lan ơi , mưa",Lan mưa,mở ơi mưa .
+mày có ra lấy áo quần vào không Lan,Lan ra áo_quần lấy,mày có ra lấy áo quần quần không không
+Mưa ướt hết bây giờ,mưa ướt hết,Mưa ướt hết bây giờ .
+con phải cất áo quần vào kẻo mưa đến nơi rồi đấy,con áo_quần cất mưa,con phải là áo quần vào vào đến bunny rồi .
+nước sôi rồi,nước sôi rồi,nước sôi rồi .
+trong phích có nước sôi đấy,phích nước sôi có,trong gia có nước sôi đấy .
+tôi rót nước sôi vào phích,tôi phích nước sôi rót,tôi nước nước sôi vào .
+"ông nói gà , bà nói vịt",gà ông nói vịt bà nói,"ông nói , bà nói ."
+"ông thì nói gà , bà thì nói vịt",gà ông nói vịt bà nói,ông nói nói bà nói nói ai
+ông nói gà thì bà nói vịt,gà ông nói thì vịt bà nói,ông nói gà bà nói nói .
+ông mà nói gà thì bà lại nói vịt,gà ông nói thì vịt bà nói,ông mà nói mà bà nói nói .
+giờ ngủ thì các cháu im lặng,giờ ngủ cháu im_lặng,giờ ngủ ngày nước im lặng .
+ông ngủ thì các cháu nên im lặng,ông ngủ cháu im_lặng,ông ngủ các nước nên tồi .
+sách hay thì ai cũng thích đọc,sách hay ai đọc thích,sách hay cũng cũng thích ai
+sách hay người ta mới thích đọc,sách hay người_ta đọc thích,sách hay người ta thích đọc .
+sách mà hay thì ai cũng thích đọc,sách hay thì ai đọc thích,sách mà hay cũng thích thích .
+sách có hay thì người ta mới thích đọc,sách hay có người_ta đọc thích,sách có hay người ta thích thích .
+mẹ đi Hà Nội rồi,mẹ Hà_Nội rồi,mẹ đi Hà Hà rồi .
+năm nay mưa ít quá,mưa năm nay ít,năm nay mưa ít quá .
+bức này màu không đẹp,bức này màu đẹp không,bức này này không
+trời mà mưa thì ở lại,mưa thì ở lại,trời mà mưa ở ở .
+mẹ đi Hà Nội chưa,mẹ Hà_Nội đi chưa,mẹ đi Hà Hà chưa .
+Năm nay mưa nhiều không,mưa năm nay nhiều,Năm nay mưa nhiều không
+bức này thế nào,bức này thế_nào,bức này này thế nào .
+trời mà mưa thì sao,mưa thì_sao,trời mà mưa sao .
+tôi đau quá,đau quá,tôi đau quá .
+anh đau lắm à,anh đau,anh đau .
+ở đây có muỗi,ở đây muỗi có,ở đây có .
+bây giờ là ba giờ rồi,bây_giờ giờ 3,bây giờ là ba giờ rồi .
+cái này bao nhiêu tiền,cái này tiền bao_nhiêu,cái này bao nhiêu tiền .
+cuốn sách ấy đọc được đấy,cuốn sách ấy đọc được,cuốn sách đọc được đấy .
+con mèo này không đẹp,con mèo này đẹp không,con mèo này không
+anh thì cần gì đến tôi,tôi anh cần gì,anh đến tôi gì
+cụ Tú tóc đã bạc hết rồi,Tú tóc bạc hết rồi,tám ngày tóc bạc hết rồi .
+vườn nhà tôi lá rụng nhiều,lá vườn nhà tôi rụng nhiều,vườn nhà tôi tôi sớm nhiều .
+có một người thì làm không xuể,người một làm xuể không,có một người làm làm không
+bây giờ chưa muộn đâu,bây_giờ muộn chưa,bây giờ chưa muộn đâu .
+tham thì thâm,tham thâm thì,tham .
+bao giờ trời nổi can qua,trời nổi can_qua,bao giờ trời nổi tiếng qua .
+con vua thất thế lại đi quét chùa,vua con thất_thế chùa quét,con vua thất thế đi lại đi .
+hòn đất mà biết nói năng thì thầy địa lý hàm răng không còn,đất nói_năng biết thầy_địa_lý hàm_răng còn không,Không đất mà biết nói Hoa hồng người quản lý không
+con Cún người ta bắt mất rồi,cún người_ta bắt rồi,con người người ta bắt mất rồi .
+cây gạo đầu làng bị sét đánh đổi rồi,đầu làng cây gạo sét đánh_đổ,cây sơ đầu làm nước đánh đổi rồi .
+còn con Cún đâu rồi,Cún đâu,còn con thích đâu rồi .
+con Cún thì người ta bắt mất rồi,Cún người_ta bắt rồi,con người người ta bắt mất rồi ?
+ai làm được việc này,việc này làm được ai,làm làm được việc này .
+tôi làm được,tôi được làm,tôi làm được .
+"nó chịu rồi , còn anh thì có làm được không ạ",nó chịu rồi anh làm được,nó chịu rồi còn anh có làm được không ?
+tôi thì làm được,tôi làm được,tôi làm được .
+"con tôi đứa thì đi làm , đứa thì đi học",con tôi đứa làm đứa học,con tôi đi đi làm đi đi học đi .
+món này ăn thì ngon nhưng làm thì mất công,món này ngon nhưng làm mất_công,món này ăn ngon nhưng làm mất mất .
+việc này không chóng thì chầy cũng sẽ đưa đến kết quả xấu,việc này không chóng thì chầy kết_quả xấu,việc này không thích cũng đưa đến đến kết quả không
+anh em ở đây không ít thì nhiều đều có đóng góp,anh_em ở đây không_ít_thì_nhiều đóng_góp có,anh em ở đây không nhiều có có đóng không
+hình như anh hài lòng lắm thì phải,hình_như anh hài_lòng,hình như anh hài lòng ?
+anh Nam làm việc thì chăm chỉ,Nam làm_việc chăm_chỉ,anh Nam làm việc chăm chỉ .
+anh Nam làm việc chăm chỉ,Nam làm_việc chăm_chỉ,anh Nam làm việc chăm chỉ .
+anh mời thì tôi đến,anh mời tôi đến,anh mời tôi đến .
+anh mời tôi đến,anh mời tôi đến,anh mời tôi đến .
+thấy địch thì khai triển đội hình,địch thấy thì đội_hình khai_triển,thấy ngày khai triển lãm hình .
+thấy địch khai triển đội hình,địch thấy đội_hình khai_triển,thấy nơi khai triển đội hình .
+khi tàu chạy thì về,tàu chạy thì về,khi tàu chạy về .
+khi tàu chạy về,khi tàu về,khi tàu chạy về .
+"không làm , không ăn",làm không ăn không,làm làm không không
+không làm thì không ăn,làm không thì ăn không,làm không không không
+"cần gì , nói ngay đi",cần nói,nói nói đi gì
+cần gì thì nói ngay đi,cần thì nói,nói nói gì đi gì
+Không làm thì không ăn đấy nhé,làm không thì ăn không,làm không ăn đấy không
+"cần gì thì nói ngay đi , thưa bẩm mãi",cần gì thì nói bẩm mãi,nói nói đi đi lại gì
+"chó treo , mèo đậy",chó treo mèo đậy,chó treo mèo .
+"mềm nắn , rắn buông",mềm nắn rắn vuông,ngày nước .
+"cá cả , lợn lớn",cá cả lợn lớn,cá cá .
+trên thuận dưới hòa,trên thuận dưới hòa,trên thuận dưới .
+"trong thì ấm , ngoài thì êm",trong ấm ngoài êm,trong ấm ấm ngoài .
+"bói thì ra ma , quét nhà thì ra rác",bói thì_ra nhà quét rác thì_ra,Ông ra ra nước hoa nhà ra .
+trong có ấm thì ngoài mới có êm,trong ấm thì ngoài êm,trong có ấm ngoài có có
+bói mà ra ma thì quét nhà ra rác,bói ma ra thì nhà quét rác,Ông mà ra ra nước hoa nhà ra .
+trời thì mưa lâm thâm,mưa lâm_thâm,trời mưa .
+làm sao cho khỏi ướt,ướt làm_sao,làm sao cho khỏi ướt .
+"mọi người đi trước cả rồi , còn tôi thì tôi sẽ đi sau","mọi người đi rồi , tôi đi_sau sẽ","người đi trước , rồi tôi tôi đi vường đi ."
+"ai chứ , anh Ba thì khỏi phải giới thiệu",giới_thiệu Ba phải khỏi,Không anh Ba khỏi phải phải giới giới giới .
+nó thì nó chẳng tin được đâu,nó tin chẳng,nó nó chẳng tin được đâu .
+nó thì chẳng tin được đâu,nó tin chẳng,nó chẳng chẳng tin được .
+thì giờ là vàng bạc,thì_giờ vàng_bạc,giờ là vàng .
+Hà Nội thủ đô nước ta,Hà_Nội thủ_đô nước ta,"Ở , thủ đô nước ta ."
+người là hoa đất,người hoa đất,người là hoa hoa .
+nó chê cấm là nó ốm đấy,nó cấm chê nó ốm đấy,nó là nó là nó .
+được tặng giải 1 một cậu bé mười hai tuổi,giải 1 cậu_bé mười_hai tuổi,được tặng giải 1 một cậu bé mười hai .
+trên cùng là tượng phật,trên cùng tượng phật,trên cùng là tượng .
+em tôi thích nhất kẹo chanh,em tôi kẹo chanh thích,em tôi thích nhất thích .
+họ gặp nhau lần cuối là trong chiến dịch Tây Bắc,họ lần cuối gặp trong chiến_dịch Tây_Bắc,họ gặp nhau lần cuối là trong chiến dịch dịch
+kỉ niệm thành lập đơn vị ta là ngày 21 tháng mười hai,thành_lập đơn_vị kỉ_niệm ngày 21 tháng mười_hai,VUi niệm thành lập đơn vị ta là ngày tháng mười hai .
+anh ấy đến đây để gặp chị,anh_ấy đến đây chị gặp,anh đến đây gặp Loretta .
+tai nạn xảy ra là vì người lái xe say rượu,xảy_ra tai_nạn vì người lái_xe rượu say,tai nạn xảy ra là người lái xe xe hơi rượu .
+nói hỗn với mẹ là không được,hỗn mẹ được không,nói là với mẹ là được không
+anh chỉ phải đợi ba tháng nữa là cùng,anh đợi ba_tháng,anh phải đợi ba tháng nữa là cùng .
+anh thích nhất kẹo chanh,anh kẹo chanh thích nhất,anh thích nhất thích chanh .
+em anh thích nhất cái gì,em anh thích nhất cái gì,em anh thích nhất cái gì
+em anh thích nhất kẹo gì,em anh thích nhất kẹo gì,em anh thích nhất thích gì
+em ai thích nhất kẹo chanh,kẹo chanh thích nhất em ai,em thích nhất thích thích ai
+anh tệ lắm,anh tệ lắm,anh tệ .
+anh là tệ lắm,anh tệ lắm,anh là tệ .
+tôi chỉ thích đọc Nam Cao,tôi Nam_Cao đọc thích,tôi thích đọc Nam .
+mẹ nó đánh là đánh cho nó sợ thôi,mẹ nó đánh là đánh cho nó sợ,mẹ nó đánh là đánh cho nó thôi .
+nó yêu là yeu cáu túi tiền của mày,nó yêu là yêu túi_tiền của mày,nó yêu là nước là túi tiền tiền mày .
+cô ta đẹp là đẹp vì lụa,cô ta đẹp đẹp vì lụa,cô ta đẹp là đẹp .
+họ gặp nhau lần cuối là ở Tây Bắc cơ,lần cuối họ gặp là ở Tây_Bắc,họ gặp nhau lần cuối là ở Canada .
+họ gặp nhau lần cuối là ở Tây Bắc chứ,lần cuối họ gặp là ở Tây_Bắc,họ gặp nhau lần cuối là ở Canada sao ?
+"họ gặp nhau lần cuối là ở Tây Bắc mà , nói rồi , khổ lắm , hỏi mãi , cãi mãi",lần cuối họ gặp là ở Tây_Bắc nói rồi khổ lắm hỏi mãi cãi mãi,"họ gặp nhau lần cuối là ở vịnh mà nói mà rồi , hỏi , ."
+là tôi phỏng đoán thế,tôi phỏng_đoán,là tôi cầm đoán .
+còn cháu là,còn cháu là,còn là là .
+thế thì tốt,thế_thì tốt,tốt .
+thế là tốt,thế_là tốt,là tốt .
+nếu thế thì tốt,nếu thế_thì tốt,Không tốt .
+nếu thế là tốt,nếu thế_là tốt,là là tốt .
+có lệnh thì đi,lệnh có đi,có lệnh đi .
+có lệnh là đi,lệnh có đi,có lệnh là đi .
+người mà đến thế thì thôi,người đến thì_thôi,người mà đến đó thôi .
+bây giờ mà đi bộ thì không kịp,bây_giờ đi bộ không kịp,bây giờ mà đi bộ trong không
+chỗ này mà xây dựng một bệnh viện thì tốt,chỗ này bệnh_viện xây_dựng tốt,chỗ này mà xây dựng một bệnh viện tốt .
+cá này mà hấp với nấm thì ngon tuyệt,cá này nấm hấp ngon,cá này mà với với tỉ ngon .
+là lớp trưởng mà không gương mẫu thì sao nói được các bạn,lớp trưởng gương_mẫu không nói các bạn được,là thông mà không khí sao nói được không
+đi thi mà chủ quan thì rất dễ trượt,thi chủ_quan trượt dễ,đi thi mà chủ quan rất chăm chỉ .
+người mà khó tính thì chẳng ai ưa,người khó_tính ưa chẳng,người mà khó tính sai ai ai
+cá quả nấu với khế,cá_quả khế nấu,cá quả nấu với với .
+cá quả mà nấu với khế thì rất ngon,cá_quả khế nấu ngon,cá quả mà nấu với với rất ngon .
+"non thì nhớ nước , nước mà quên non",non nước nhớ nước non quên,ngày nhớ nước nước nước mà quên .
+bài toán này mà em không làm được sao,bài_toán này em làm được không,bài toán này mà được làm được không sao không
+quá trưa mà khách vẫn chưa đến,trưa khách đến chưa,quá trưa mà khách sạn chưa đến .
+giữa làng giữa chợ mà hắn dám chửi cả bố con nhà bá Kiến,giữa làng giữa chợ hắn bố_con Bá_Kiến chửi,giữa đó giữa whisky mà mà cho tôi trong ngày con nhà .
+hắn mà dám thế à,hắn dám,hắn mà ở ?
+"sáng nay , nó đến mà tôi lại không có nhà",sáng nay nó đến tôi nhà có không,sáng nay nó đến mà tôi có nhà không
+"trời lạnh mà ăn mặc phong phanh thì bị cảm đấy , mặc áo ấm vào",trời lạnh ăn_mặc phong_phanh cảm áo_ấm mặc,trời lạnh mà ăn mặc dù trong cảm thấy mặc áo vào .
+trời lạnh mà ăn mặc phong phanh thế này thì chưa bị cảm là may đấy,trời lạnh ăn_mặc phong_phanh cảm chưa may,trời lạnh mà ăn mặc này trong vòng này chưa này là may .
+nó làm được thế này đã là khá lắm rồi,nó làm được thế_này khá rồi,nó làm được được này là khá rồi ?
+đi sau chót chắc là cơ quan ta,đi_sau cơ_quan ta chắc chót,đi sau là là là cơ quan .
+cái đó chỉ là liều thuốc an thần thôi,thuốc an_thần thôi,cái đó là là thuốc thuốc an thần thôi .
+ai làm nấy chịu,ai làm nấy chịu,làm làm chịu .
+muốn gì được nấy,muốn gì được nấy,muốn được không
+cha nào con nấy,cha nào con nấy,cha con .
+bảo sao nghe vậy,bảo sao nghe vậy,bảo sao nghe .
+dặn thế nào thì làm thế ấy,dặn thế_nào làm thế_ấy,ngày thế làm làm thế nào .
+bao giờ đỗ trạng bấy giờ cưới nhau,bao_giờ đỗ trạng bấy_giờ cưới,bao giờ đỗ trạng giờ giờ mấy
+ai làm thì tôi không biết,ai làm tôi biết không,làm tôi biết không
+muốn gì thì đã được rồi,muốn gì thì được rồi,muốn được được rồi gì
+bao giờ đỗ trạng thì cưới,bao_giờ đỗ trạng thì cưới,bao giờ đỗ mấy
+ai làm cũng được,làm ai cũng được,làm cũng được ai
+nó làm gì cũng giỏi,nó làm_gì cũng giỏi,nó làm cũng gì
+cha nào cũng mong con ngoan,cha nào mong con ngoan,cha cũng mong con trai .
+anh nói sao cũng được,anh nói sao được,anh nói sao cũng được .
+dặn thế nào nó cũng quên,dặn thế_nào nó quên,ngày thế nào nó quên .
+cần bao nhiêu cũng có,cần bao_nhiêu cũng có,bao bao nhiêu cũng có .
+bao giờ đỗ trạng cũng được vinh quy,bao_giờ đỗ trạng vinh_quy được,bao giờ đỗ xe cũng được .
+con có khóc thì mẹ mới cho bú,con khóc mẹ bú cho,con có khóc mẹ cho ai
+tôi chưa kịp chuẩn bị thì nó đã đến,tôi chuẩn_bị chưa nó đến,tôi chưa kịp chuẩn bị nó đến .
+mới nứt mặt ra mà đã đòi lấy vợ,mặt nứt mới mà vợ lấy đòi,xem ngày mặt ra mà mà lấy vợ .
+"càng âu duyên mới , càng dào tình xưa",càng âu duyên mới càng dào tình xưa,"càng , người càng càng tình tình ."
+mỗi người một vẻ,mỗi người một vẻ,người người một vẻ .
+chẳng thơm cũng thể hoa nhài,thơm chẳng cũng thể hoa nhài,chẳng thơm cũng thể hoa hoa .
+"nói đoạn , Ngũ Viên liền đăm cổ tự sát",đoạn nói Ngũ_Viên đăm cổ tự_sát,"nói Hoa , hò Nam cổ tự ."
+"phen này , ông Tư ắt là hả hê",phen này Tư hả_hê,ngày này ông là thích là là .
+đó là một bài báo cực kì bổ ích,đó bài báo bổ_ích,đó là một bài báo wall kì .
+nếu có giấy mời thì anh hãy đi,nếu giấy_mời có anh đi hãy,có giấy mời anh đi đi .
+"anh Nam ấy à , tôi vừa gặp anh ấy ở trường xong",Nam tôi gặp ở trường,anh Nam tôi vừa gặp anh anh ở trường .
+"công việc ư , thì tôi vẫn quan tâm đấy chứ",công_việc thì tôi vẫn quan_tâm,công việc trong tôi quan tâm tâm đấy .
+"qua kinh nghiệm cho ta thấy , tầm quan trọng của việc quản lí vật tư",kinh_nghiệm thấy quản_lí vật_tư tầm quan_trọng,qua kinh nghiệm cho ta thấy quan trọng việc việc lên vật chất .
+trong tình hình đó đòi hỏi ta phải cố gắng,trong tình_hình đó đòi_hỏi ta cố_gắng phải,trong tình hình đó an hỏi ta phải .
+đau đớn thay phận đàn bà,đau_đớn thay phận đàn_bà,đau đớn thay đổi đàn bà .
+còn đâu những đêm vàng bên bờ suối,đêm vàng bên suối còn đâu,còn đâu đêm vàng bên bên .
+chẳng qua là cái nợ đời chi đây,chẳng_qua nợ_đời chi đây,chẳng qua là cái đèn đời đây .
+lạ thay sức mạnh của tâm hồn,sức_mạnh tâm_hồn lạ thay,lạ thay sức mạnh tâm Rockefeller .
+vui sao buổi hành quân nắng lửa,buổi hành_quân nắng lửa vui,vui sao buổi hành lí nắng .
+"bỗng gặp người , lưng ngựa đèo cao",người gặp bỗng ngựa lưng đèo cao,người gặp người biểu đồ cao cao .
+no gì mà no,no gì mà no,thứ mà gì
+đẹp gì con ấy mà đẹp,con ấy đẹp gì mà đẹp,đẹp con mà đẹp gì
+nó có làm đâu mà làm,nó làm có đâu mà làm,nó có làm đâu mà làm .
+bảo là no thì tôi có no gì đâu,bảo no tôi có no gì đâu,bảo là giấy tôi có dúng gì
+bảo là đẹp thì con ấy đẹp gì,bảo đẹp con ấy đẹp gì,bảo là đẹp con trai đẹp gì
+nói là làm mà nó có làm đâu,nói làm nó có làm đâu,nói là làm mà nó làm làm .
+"cái quyển sách mua hôm qua ấy mà , anh đọc xong chưa",hôm_qua sách mua anh đọc xong chưa,cái quyển sách mua hôm qua mà anh anh xong xong chưa .
+Chí Phèo nhận đi ngay,Chí_Phèo đi nhận ngay,ngày nước nhận đi .
+hắn tức khắc đến nhà đội Tảo,hắn nhà đội Tảo đến,Chúc tức khắc đến nhà đội .
+anh này lại say khướt rồi,anh này say_khướt rồi,anh này say
+bấy giờ là vào mùa mưa,bấy_giờ mùa mưa,Ông giờ là vào mùa mưa .
+ở đây chúng ta làm việc 5 ngày 1 tuần,ở đây chúng_ta làm_việc tuần 1 ngày 5,Bãi đây chúng ta làm việc ngày ngày .
+làm ăn như thế thfi không là may rồi,làm_ăn như_thế thì may không,làm ăn như thế nào là may không
+ai làm việc này,làm_việc này ai,làm việc này này .
+đứa nào đánh vỡ bình hoa,đánh vỡ bình hoa đứa nào,Bạn đánh đánh vỡ bình hoa .
+bao giờ anh về,anh về bao_giờ,bao giờ anh về .
+còn thế nào nữa mới bằng lòng,còn thế_nào bằng_lòng,còn thế nào bằng ?
+"người chiến sĩ ấy , ai đã gặp anh không thể nào quên",chiến_sĩ ấy gặp ai anh quên không_thể_nào,người chiến sĩ gặp gặp anh không thể không
+những người đã được gặp Hồ Chủ Tịch,Hồ_Chủ_Tịch những người gặp được,người được gặp gặp Loretta ai
+những ai đã gặp anh,anh những_ai đã gặp,gặp gặp anh ai
+những gì ta mong muốn,những gì ta mong_muốn,ta ta mong muốn gì
+nước non mình đâu cũng đẹp như tranh,nước_non đẹp như tranh,nước ngoài mình đâu cũng đẹp như như .
+hổ là một loài thú ăn thịt,hổ thú ăn thịt,hổ là một loài thú ăn thịt .
+nghèo không phải là tội lỗi,nghèo tội_lỗi không phải,Người phải là ngoại lỗi không
+yêu là chết ở trong lòng một ít,yêu trong lòng chết một_ít,yêu là chết ở trong trong một ít .
+chạy làm cho khí huyết lưu thông,chạy làm cho khí_huyết lưu_thông,chạy làm cho người làm .
+một người thì chả mến,một người thì mến chả,một người .
+một người như anh thì ai chả mến,một người như anh thì ai mến chả,một người như anh ta ai
+lạt buộc chặt,lạt buộc chặt,Ông buộc chặt .
+loài thú ăn thịt là hổ,thú ăn thịt là hổ,loài thú ăn thịt là hổ .
+loài thú ăn thịt điển hình là hổ,thú điển_hình thịt ăn là hổ,loài thú ăn thịt điển hình là là hổ .
+loài thú ăn thịt cỡ lớn lông màu vàng có vằn đen là hổ,thú lớn lông màu vàng vằn đen thịt ăn là hổ,Bãi thú ăn thịt cỡ lớn màu màu đỏ có có là điểm là là .
+loài thú ăn thịt khó săn là hổ,thú thịt ăn săn khó là hổ,loài thú ăn thịt khó là là hổ hổ .
+nó thích là kẹo chanh,kẹo chanh nó thích,nó thích là thích chanh .
+hai người gặp nhau ở Yên Bái,ở Yên_Bái hai người gặp,hai người gặp nhau ở ở đó .
+hai người gặp nhau lần cuối cùng là ở Yên Bái,ở Yên_Bái hai người lần cuối_cùng gặp,hai người gặp nhau lần cuối cùng là ở Canada .
+anh ấy cần thì tôi làm xong ngay,anh_ấy cần thì tôi làm xong ngay,anh tôi làm xong .
+nếu anh thấy cần thì tôi làm xong ngay,nếu anh cần thì tôi làm xong ngay,anh thấy tôi làm xong
+"khi mẹ lên tàu , các con đánh điện cho ba",khi mẹ tàu lên con ba đánh điện,khi mẹ lên tàu con đánh điện cho ba .
+thuở trời đất nổi cơn gió bụi,thuở trời_đất cơn gió_bụi nổi,ngày trời đất nổi cơn gió .
+khách má hồng nhiều nỗi truân chuyên,khách má_hồng nỗi truân_chuyên,"Không , thích nhiều nhất nó ."
+"lúc bà trở dạ , dông bão nỗi lên ầm ầm",lúc bà trở_dạ dông_bão ầm_ầm,"lúc bà trở nên , hươu lên lên lên ."
+"người nách thước , kẻ tay đao",người thước nách kẻ đao tay,"người nách , kẻ tay ."
+"khi chén rượu , khi cuộc cờ",khi chén rượu khi cờ,"khi , rượu khi cuộc họp ."
+"khi xem hoa nở , khi chờ trăng lên",khi hoa nở xem khi trăng lên chờ,khi xem hoa nở khi chờ lên .
+"đứa bảo có , đứa bảo không , biết nghe đứa nào bây giờ",đứa bảo có đứa bảo không nghe đứa nào,"Không bảo có , bảo biết nghe không bây không"
+ai chứ tôi thì tôi không biết,ai chứ tôi không biết,tôi tôi biết không
+ở đâu chứ ở đây thì khỏi lo,ở đâu chứ ở đây lo khỏi,ở đâu ở ở đây khỏi .
+gì chứ cơm ngày hai bữa thì vẫn có,gì chứ cơm hai bữa có,gì ngày ngày hai bữa tiệc gì
+ai chứ vợ thì phải nịnh chứ,ai chứ nịnh vợ chứ,Không vợ phải phải
+thế nào chứ con trâu đi trước cái cày đi sau thì chưa phải là chủ nghĩa,thế_nào chứ con_trâu trước đi cày đi_sau thì chủ_nghĩa chưa phải,thế nào con đi đi trước cái đi đi đi sau đi phải là phải là chủ là chủ
+suốt hai ngày đi bộ,hai ngày đi bộ,suốt hai ngày đi bộ .
+"vào một buổi chiều hè , Ánh ra sông",vào một chiều hè Ánh sông ra,vào một buổi chiều hè ra ra .
+"tuy mới học lớp 6 , Thúy đã làm được Toán lớp 7",tuy học lớp 6 mới Thúy Toán lớp 7 làm được,VUi học lớp cho người làm làm được làm .
+"để nâng cao năng suất , ta phải cải tiến thao tác",nâng cao năng_suất để ta cải_tiến thao_tác phải,người cao 411 suất ta phải là tiến bước dài .
+"tay ôm chồng sách , Nam bước vào phòng",tay sách ôm Nam phòng bước vào,tay loại chồng sách Nam Nam vào phòng .
+"vì trời mưa , cháu không đi nhà trẻ",vì mưa cháu nhà_trẻ đi không,"lý trời mưa , đi nhà không không"
+hôm qua và hôm kia thì họ đi bộ,hôm_qua và hôm_kia họ bộ đi,hôm qua và hôm kia họ đi bộ đi .
+chiều hôm qua thì Ánh ra sông,chiều_hôm qua Ánh sông ra,chiều hôm qua qua ra ra .
+đang học lớp 6 mà Thúy đã làm được Toán lớp 7,lớp 6 học đang mà Thúy Toán lớp 7 làm được,học học lớp Nam mà làm làm được làm .
+muốn nâng cao năng suất thì ta phải cải tiến thao tác,nâng cao năng_suất muốn ta cải_tiến thao_tác phải,"muốn , cao 411 suất ta phải là tiến phải ?"
+Tay ôm chồng sách thế kia thì bước làm sao được,sách tay ôm thế kia bước làm_sao,Tay vụ chồng sách kia tiếng làm sao làm sao .
+trời mưa thì cháu không đi nhà trẻ được,mưa nhà_trẻ cháu không đi,"trời mưa , đi nhà trẻ không không"
+Thúy đã làm được Toán lớp 7 khi đang còn học lớp 6,khi học lớp 6 Thúy Toán lớp 7 làm được,ngày làm được yêu khi người khi còn còn học .
+ta phải cải tiến thao tác để nâng cao năng suất,ta cải_tiến thao_tác phải để nâng cao năng_suất,ta phải cải tiến là tác cao cao su .
+cháu không đi nhà trẻ được vì trời mưa,nhà_trẻ cháu đi không được vì mưa,Người đi nhà trẻ được không trời không
+bước làm sao được khi tay ôm chông sách thế kia,bước làm_sao khi tay ôm sách thế kia,bước làm sao được khi tay anh ta sách sách .
+bước làm sao được với chồng sách ôm trên tay thế kia,bước làm_sao với sách tay ôm thế kia,bước làm sao được với cùng với sách trên trên tay .
+họ đi bộ hôm qua và hôm kia,hôm_qua hôm_kia họ đi bộ,họ đi bộ hôm qua qua và hôm .
+Ánh ra sông chiều hôm qua,chiều_hôm qua Ánh ra sông,ngày ra sông chiều nay qua .
+bao giờ thì anh về,anh về bao_giờ,bao giờ anh .
+anh về bao giờ,anh về bao_giờ,anh về bao giờ .
+ở đây tôi cũng làm việc,tôi ở đây làm_việc,Bãi đây tôi cũng làm việc .
+tôi cũng làm việc ở đây,tôi làm_việc ở đây,tôi cũng làm việc ở đây .
+vào ngày chủ nhật tôi chỉ nghe nhạc,chủ_nhật tôi nhạc nghe,vào ngày chủ nhật tôi nghe nhạc .
+tôi chỉ nghe nhạc vào ngày chủ nhật,chủ_nhật tôi nhạc nghe,tôi nghe nhạc vào ngày chủ nhật .
+giếng này nước trong,giếng này nước trong,ngày này nước nước trong .
+anh ấy tôi đã ra sức chiều chuộng,anh_ấy tôi ra_sức chiều_chuộng,anh tôi ra sức chiều .
+nước giếng này trong,nước giếng này trong,nước nước này trong trong .
+tôi đã ra sức chiều chuộng anh ấy,anh_ấy tôi ra_sức chiều_chuộng,tôi ra sức chiều muộn anh .
+giếng nước này trong mà lại gần nhà,giếng này nước trong gần nhà,nước nước này trong trong gần .
+nước giềng này trong mà lại gần nhà,nước giềng này trong gần nhà,nước ngoài này trong trong gần .
+anh ấy tôi đã ra sức chiều chuộng mà vẫn kêu là mình bị bạc đãi,anh_ấy tôi ra_sức chiều_chuộng mà mình bị bạc_đãi kêu,anh tôi ra sức chiều mà mà mà là mình là mình .
+tôi đã ra sức chiều chuộng anh ấy mà vẫn kêu là mình bi bạc đãi,tôi anh_ấy ra_sức chiều_chuộng mà mình bi bạc_đãi kêu,tôi ra sức chiều anh anh mà là mình là mình là .
+mẹ đã về,mẹ đã về,mẹ về .
+cái bình vỡ mất rồi,bình vỡ rồi,cái bình vỡ mất rồi .
+anh ấy rất buồn,anh_ấy buồn rất,anh rất buồn .
+gây ra chuyện này không phải là tôi,gây chuyện này tôi không phải,gây ra chuyện chuyện này phải là tôi không
+ngồi bên phải là anh tôi,bên phải tôi ngồi là anh,ngồi bên phải là anh tôi .
+bệnh nhân X đã mổ xong,bệnh_nhân X mổ xong,bệnh nhân ngày thích xong .
+thuốc này uống ngày năm giọt,thuốc ngày uống giọt năm,thuốc này uống ngày năm .
+nó ăn nhiều nhất là kẹo chanh,nó kẹo chanh ăn nhiều,nó ăn nhiều nhất là là chanh .
+khi vui thì vỗ tay vào,khi vui vỗ_tay,khi vui lòng tay vào vào .
+năm phút nữa bắt đầu nhé,năm phút bắt_đầu,năm phút nữa bắt đầu .
+máy bay cât cánh là vào lúc 6 giờ,máy bay cât cánh giờ 6,máy bay rẻ cánh là vào lúc 6 giờ .
+giường này cháu bé nằm,cháu bé giường này nằm,giường này này bé nằm .
+ở đây thì không tiện,ở đây tiện không,ở đây không
+chìa khóa này không mở được cửa,chìa_khóa này cửa mở không được,chìa khóa này không được không
+nồi đồng nấu ốc,nồi đồng ốc nấu,nồi đồng nấu .
+tôi mở cái ổ khóa này bằng mũi dao nhíp,tôi ổ_khóa này mở bằng mũi dao_nhíp,tôi mở cái quái khóa này bằng bằng mươi .
+nấu ếch thì phải nồi đất,ếch nồi đất nấu,nấu phải là phải nồi đất .
+"mây vàng thì gió , mây đỏ thì mưa",mây vàng gió mây đỏ mưa,"Ông vàng gió , màu đỏ ."
+ông ấy đến thì tôi đi,ông ấy đến tôi đi,ông đến tôi đi .
+dù ai nói ngã nói nghiêng thì ta vẫn vững như kiềng ba chân,dù nói ngã nói nghiêng ta như kiềng ba chân,dù nói nói nói Hoa ta như thế như một_trưởng
+Kasparov là vô địch cờ vua thế giới giới năm 1988,Kasparov vô_địch cờ_vua thế_giới giới năm 1988,là là burton là ủi thế giới giới giới năm .
+nhà nước là tôi,nhà_nước tôi là,nhà nước là tôi .
+phê bình không phải là mạt sát,phê_bình không phải mạt_sát,phê bình phải là là ai
+mạt sát không phải là phê bình,mạt_sát không phải phê_bình,ngày sát phải là là không
+"vàng gió , đỏ mưa",vàng gió đỏ mưa,tám gió đỏ mưa .
+"mưa trắng , nắng đen",mưa trắng nắng đen,mưa trắng nắng .
+"của đau , con xót",của đau con xót,đau con trai .
+Nam trúng cử,Nam trúng_cử,Nam trúng .
+Nam đã trúng cử,Nam trúng_cử đã,Nam trúng .
+Nam trúng cử rồi,Nam trúng_cử rồi,Nam trúng rồi rồi .
+Nam có thể trúng cử đấy,Nam trúng_cử có_thể,Nam có thể trúng . đấy .
+có thể Nam sẽ trúng cử,có_thể Nam trúng_cử sẽ,có thể Nam trúng .
+Nam có thể sẽ trúng cử,có_thể Nam trúng_cử sẽ,Nam có thể bơi .
+Nam chắc chắn sẽ trúng cử,Nam trúng_cử chắc_chắn,Nam chắc chắn trúng .
+chắc chắn là Nam sẽ trúng cử,chắc_chắn Nam trúng_cử sẽ,chắc chắn là Nam Nam .
+Nam trúng cử là cái chắc,Nam trúng_cử chắc,Nam trúng cử là cái .
+Nam thì tôi tin chắc là sẽ trúng cử,tôi tin Nam trúng_cử chắc,Nam tôi tin là là trúng .
+Nam sẽ trúng cử một cách chắc chắn,Nam trúng_cử chắc_chắn,Nam trúng một một cách chắc .
+theo ý tôi thì nên làm ngay,theo tôi nên làm ngay,theo ý tôi nên làm làm .
+lẽ ra thì anh phải đến sớm hơn,lẽ_ra anh đến sớm hơn phải,lẽ ra anh anh phải đến sớm hơn .
+nói chung thì kết quả cũng khả quan,nói_chung kết_quả khả_quan,nói chậm kết quả cũng đuổi quan .
+quả tình là tôi có ý gì chê anh đâu,quả_tình tôi anh ý chê có,quả tình là tôi có ý nghĩa anh gì
+hiếm một nỗi là ông bà ấy không có con trai,hiếm ông_bà ấy con_trai không,một một là là ông bà có con trai không
+trời hình như muốn trở rét,trời rét muốn,trời hình như muốn trở .
+đúng là anh này say rồi,đúng anh này say,đúng là anh này say rồi .
+tội này ít nhất là ba năm tù,tội này tù ba năm ít_nhất,tội này ít nhất là ba năm .
+chẳng thà ông ấy cứ nói toẹt ra,chẳng thà ông ấy nói_toẹt ra,chẳng ở ông cứ cứ nói ra .
+đội ta e thua mất,đội ta thua mất,đội ta e thua mất .
+đoạn này tôi thấy không ổn,tôi đoạn này thấy không ổn,Bãi này này tôi ổn không
+thiết tưởng chuyện này anh thừa rõ,thiết_tưởng chuyện này anh rõ,thiết tưởng chuyện này anh ta .
+may mà ta đã dự liệu trước cả rồi,may_mà ta dự_liệu trước rồi,may mà ta dự liệu trước trước rồi .
+hình như anh sốt ruột,hình_như anh sốt ruột,hình như anh sốt .
+nhỡ sẩy chân một cái thì khốn,nhỡ sẩy chân thì khốn,sốt thích chân một cái đó .
+cái này giá chỉ năm ngàn thì nhiều,cái này giá chỉ năm ngàn,cái này giá năm ngàn ?
+Nam sẽ trúng cử mới chết chứ,Nam trúng_cử mới chết chứ,Nam trúng cử chết .
+thôi thì có phải bán cả con lẫn chó cũng đành,thôi_thì con chó bán phải đành,thôi có phải bán con con chó chó
+nó còn được thăng chức nữa không biết chừng,không_biết_chừng nó thăng chức nữa,nó còn được biết chức nữa không ?
+nó suýt ngã,nó ngã suýt,nó .
+cứ nói thế thì nó khắc hiểu,cứ nói thế_thì nó khắc hiểu,cứ nói nó nó đêm hiểu .
+mọi người phải có mặt lúc 6 giờ,mọi người giờ 6 có_mặt,người phải có mặt lúc 6 giờ .
+chỉ còn hai bát cơm trong nồi,hai bát cơm nồi chỉ còn,còn hai bát trong trong .
+có những mười người vắng mặt,có người mười vắng_mặt,có mười người yêu mèo .
+gã kia làm hỏng cái máy mất,gã kia máy làm hỏng,mở kia làm hỏng cái máy mất .
+nó cố ý làm hỏng cái máy thật,nó máy làm hỏng cố_ý,nó mở làm hỏng cái máy thật .
+Nam sẽ trúng cử đó là một điều chắc chắn,Nam trúng_cử là điều chắc_chắn,Nam trúng một đó là một điều chắc chắn .
+"thế mà quả thị , lạ thay , vẫn không rơi xuống",thế_mà quả thị rơi xuống không lạ,thế mà quả thị lạ thay rơi xuống không
+"của đáng tội , nó có biết gì đâu",của_đáng_tội nó biết gì,đáng tội nó có biết gì
+"luật này , như ai nấy đều biết , có một phạm vi hiệu luật rất hẹp",ai_nấy đều biết luật này phạm_vi hiệu luật hẹp,luật này như Yasunari biết đều biết một một tách một tách hiệu boston rất
+nó làm rách cái màn mất,nó cái màn làm rách,nó làm thủ tục cái mất .
+nó làm rách mất cái màn,nó cái màn làm rách,nó làm thủ tục cái .
+nó làm rách cái màn mất rồi,nó cái màn làm rách,nó làm thủ cái là mất rồi ?
+"vì không đọc kỹ đề , nó đã làm hỏng mất bài tập làm văn",đề đọc kỹ không nó tập_làm_văn hỏng,Không không khí đề nó làm làm mất mất tập làm không
+tớ sẽ được điểm 10 về môn toán một cách chắc chắn,tớ toán điểm 10 được,Người được điểm thanh về môn toán một cách .
+tôi chỉ tập trung tư tưởng được trong vòng một giờ đồng hồ,tôi tư_tưởng tập_trung được một giờ,tôi tập trung tư tưởng được trong vòng một giờ đồng đồng .
+ông ấy làm việc liên tục suốt từ sáng đến chiều,ông ấy làm_việc sáng chiều liên_tục,ông làm việc liên tục tối từ sáng đến chiều .
+nó làm hỏng bài tập làm văn vì không đọc kỹ đề bài,nó tập_làm_văn làm hỏng vì đề_bài đọc không kỹ,nó làm hỏng bài tập làm làm việc đọc không đề không
+"suốt từ sáng đến chiều , ông ấy làm việc liên tục",sáng chiều ông ấy làm_việc liên_tục,Không từ sáng đến chiều ông làm việc làm việc .
+chắc chắn là tớ sẽ được điểm 10 về môn toán,tớ toán điểm 10 được chắc_chắn,chắc chắn là nước được điểm về môn toán .
+nó hỏng kì thi này vì môn toán,nó toán thi hỏng,nó hỏng kì thi này này môn toán .
+nó hỏng kì thi này vì dốt,nó thi hỏng vì dốt,nó hỏng kì thi này này .
+nó hỏng kì thi này vì lạc đề,nó thi hỏng vì lạc_đề,nó hỏng kì thi này này ?
+nó hỏng kì thi này vì đề thi khó quá,nó thi hỏng vì đề khó,nó hỏng kì thi này này đề thi khó quá .
+"em ơi , buồn làm chi",em buồn làm_chi,em ơi buồn làm .
+vần vấn đề này thưa các bạn chúng ta có rất nhiều ý kiến,các bạn chúng_ta vấn_đề này ý_kiến nhiều có,Bãi vấn đề này bạn chúng ta có rất nhiều ý kiến
+cậu Vàng đi đời rồi ông giáo ạ,ông giáo cậu Vàng đi_đời rồi,cậu đi đi đời rồi ông .
+mà chàng quên chí cao vì sự nghiệp,mà chàng sự_nghiệp chí cao vì,mà chàng quên chí cao su sự nghiệp .
+"giời ơi là giời , có chồng con nhà nào như thế không",giời_ơi giời có chồng_con nhà nào như_thế,"ngày ơi là , có con con nhà như thế không"
+"sau trúc , ô kìa",trúc sau ô_kìa,sau trận ô .
+Xiêm áo ai,Xiêm_áo ai,Ông áo ai
+"trời đất ạ , có đời nào như vậy , cái thổ tả gì cũng đắt",trời_đất có đời_nào như_vậy thổ_tả gì đắt cũng,"trời đất , có người như vậy cái cái túi cái gì"
+"vâng , mời bà cứ ngồi chơi thư thả xơi nước , xơi trầu đã",mời bà ngồi chơi nước xơi trầu xơi,vâng mời bà cứ ngồi chơi thư thư nước nước nước ngoài
+"ô hay , con làm gì",ô_hay con làm_gì,ô hay con làm gì
+"vâng , tôi biết",vâng tôi biết,vâng tôi biết .
+Tính ông Cửu nhà tôi nhân lão tâm bất lão,tính ông Cửu tôi nhân lão tâm bất lão,Ông ông ngày nhà tôi nhân ngày tâm lặn .
+"ô hay , mẹ con nó đi đâu cả rồi",ô_hay mẹ_con đâu,ô hay mẹ con nó đi đâu đi rồi
+cô bé nhà bên ai ngờ cũng là du kích,cô bé nhà bên ai_ngờ là du_kích,cô bé nhà bên bên cũng là là du lịch .
+"ông Năm ấy mà , ông ấy tốt lắm",ông Năm tốt,ông brown mà ông tốt .
+điều ta không muốn thì không nên làm cho người khác,ta điều muốn không làm cho người khác nên không,điều ta không nên làm làm cho người khác không
+bằng lòng hay không thì cũng nói cho ngta biết,bằng_lòng hay không thì nói người_ta biết,bằng lòng hay cũng nói cho không ?
+dễ người dễ ta,dễ người dễ ta,dễ người dễ ta .
+lắm thầy rầy ma,thầy lắm ma rầy,Bạn động .
+xấu chàng khổ ai,chàng xấu khổ ai,xấu chàng khổ ai
+ở đâu quen đấy,ở đâu quen đấy,ở đâu quen đấy .
+mai mẹ về,mai mẹ về,mai mẹ về .
+ở đây bơi rất thích,ở đây bơi thích,ở đây bơi rất thích .
+bài này giải rất dễ,bài này giải dễ,bài này giải rất dễ .
+mát thì ở đây mát hơn,mát thì ở đây mát hơn,mát ở đây mát hơn .
+cơm đã dọn xong,cơm dọn xong,cơm dọn xong .
+người vẽ bức này là ông Đức,người bức này vẽ là Đức,người vẽ bức này này là ông .
+lấy chồng hay chữ là tiên,chồng hay_chữ lấy là tiên,lấy chồng hay chữ là tiên .
+năm ngoái lạnh lắm,năm_ngoái lạnh,năm ngoái lạnh .
+ở đây vui quá nhỉ,ở đây vui quá,ở đây vui quá .
+có yêu thì nói rằng yêu,yêu thì nói yêu,có yêu nói rằng yêu .
+"gà trống , gà mái đều là gà sống cả",gà trống gà mái đều gà sống,"Không lãi , mái đều là ủi sống ."
+về hay ở đều không tiện,về hay ở không tiện,về hay ở đều không
+họ sống và chiến đấu,họ sống và chiến_đấu,họ sống và chiến .
+dẫn đầu đội hình là cờ và biểu ngữ,đội_hình dẫn_đầu cờ biểu_ngữ,dẫn đầu đội hình là là và và biểu .
+muốn kịp thì mai đi máy bay,kịp muốn thì mai máy_bay,muốn kịp mai đi máy bay .
+ông cụ dạo này yếu lắm,dạo này ông_cụ yếu lắm,ông cụ dạo này này .
+ở đời quý nhất chữ nhân,ở đời chữ_nhân quý,ở đời quý nhất ai
+may vá học cũng không dễ,may_vá học dễ không,may mắn học cũng dễ không
+nấu nướng thì ở nhà có mình em,nấu_nướng nhà mình em có,nấu nướng ở ở nhà có mình có .
+thế gian được vợ hỏng chồng,thế_gian vợ được chồng hỏng,thế gian được vợ hỏng chồng .
+lòng quê đi một bước đường một đau,lòng quê đi một bước_đường một đau,lòng tắt đi một bước đường một .
+mai đi thì muộn,mai đi muộn thì,mai đi muộn .
+ở đây mà làm hồ bơi thì tuyệt,ở đây hồ bơi làm tuyệt,ở đây mà làm làm bơi .
+bài này mà lạc đề thì hỏng rồi,bài này lạc_đề thì hỏng,bài này mà lạc đề phức hỏng rồi .
+mát mà hơn đây thì chỉ có Sa Pa,mát hơn đây có Sa_Pa,mát mà hơn đây có có
+mai muốn kịp thì đi máy bay,mai kịp muốn máy_bay,mai muốn kịp đi máy bay .
+ông cụ yếu đi thì đáng lo,ông_cụ yếu lo,ông cụ yếu đi lại đáng .
+đời còn quý chữ nhân thì chưa đến nỗi,đời chữ_nhân quý thì chưa đến_nỗi,"đời còn , chữ nhân chưa đến ."
+may vá có khó thì mới phải học,may_vá khó thì mới_phải học,may mắn có khó khăn phải học
+mình em nấy nướng thì không kịp,em ấy nướng không kịp,mình em máy nướng không
+chưa nói đã cười là người vô duyên,nói chưa cười đã người vô_duyên,chưa nói cười là người .
+Cao Bằng gạo trắng nước trong,Cao_Bằng gạo_trắng_nước_trong,ngày Bằng nước trắng nước trong .
+ngọn đèn khi tỏ khi mờ,đèn khi tỏ khi mờ,ngọn đèn khi an khi .
+món này ăn thì ngon làm thì tốn công,món này ngon ăn tốn công làm,món này ăn ngon làm làm tốn .
+ở đây trước lạ sau quen,ở đây lạ trước quen sau,ở đây trước lạ sau .
+lúc này gạo châu củi quế,lúc này gạo_châu_củi_quế,lúc này nước châu thích .
+ai về ai ở mặc ai,về ai ở ai mặc ai,về ở ở ai ai
+trên thuận dưới hòa là hay nhất,trên thuận dưới hòa,trên thuận dưới hòa là hay nhất .
+trong đánh ra ngoài đánh vào thì nhất định thắng,đánh trong ra ngoài đánh vào thì thắng nhất_định,trong đánh ra ngoài đánh vào nhất nhất .
+ăn có nhai nói có nghĩ thì mới là người khôn,ăn_có_nhai_nói_có_nghĩ là người khôn,ăn có kinh nói có nghĩ là người người
+khôn sống mống chết là một thực tế xã hội,khôn sống mống chết là xã_hội thực_tế,khôn sống sơ chết là một thực tế .
+con trâu đi trước cái cày theo sau thì còn lạc hậu,con_trâu đi trước cày sau thì lạc_hậu còn,con đi đi trước cái đó theo sau còn còn .
+lỗi này tại ai thì tôi không biết,lỗi này tại ai tôi không biết,lỗi này tại sao tôi biết không
+quan biết thì nó chết,quan biết nó chết,quan biết nó .
+mai đã đi thì tôi chuẩn bị không kịp,mai đi tôi chuẩn_bị không kịp,mai đi tôi chuẩn bị không
+sen xa hồ sen khô hồ cạn,hồ sen xa hồ cạn,Chúc xa hồ khô khô hồ .
+liễu xa đào liễu ngả đào nghiêng,liễu đào xa liễu ngả đào nghiêng,ngày xa ấm áp thích .
+sớm mưa trưa nắng là anh yêu mình,mưa sớm nắng trưa là anh mình yêu,sớm mưa trưa nắng là anh yêu mình .
+sông cạn đá mòn anh vẫn thủy chung,sông_cạn_đá_mòn anh thủy_chung vẫn,sông cạn đá mòn anh .
+ai đi ai về nó cũng chẳng để ý,đi ai về ai nó chẳng để_ý,đi về về nó cũng chẳng ý ý
+sáng vác tối vác thì ai mà chả chán,vác sáng vác tối chán,sáng mà tối mà mà mà ai
+đi đâu đấy,đi đâu_đấy,đi đâu đấy .
+có đau không,đau có,có đau không
+cấm hút thuốc lá,thuốc_lá hút cấm,bạn hút thuốc lá đa_.
+không chạy xe trong sân,trong sân chạy xe không,chạy xe xe trong không
+coi chừng mất xe,xe mất coi_chừng,coi chừng mất mất xe .
+phải tôn trọng và giúp đỡ người già cả và phụ nữ có thai,tôn_trọng giúp_đỡ người già_cả phụ_nữ có_thai phải,phải tôn trọng và giúp đỡ người người già và phụ nữ phụ nữ có .
+cần ăn để mà sống chứ không phải sống để mà ăn,ăn sống cần chứ sống ăn không phải,ăn mà mà sống phải phải sống mà không
+mời ngồi xuống,mời ngồi,mời ngồi xuống .
+quý vị ngồi xuống đi,quý_vị ngồi,quý vị ngồi xuống đi .
+tôi mời quý vị an tọa,quý_vị an_tọa mời,tôi mời quý vị an .
+cám ơn các bạn,cám_ơn các bạn,Ông ơn bạn bạn .
+cám ơn các bác,cám_ơn các bác,cám ơn bác bác .
+khuya rồi,khuya rồi,ngày rồi .
+"nóng quá , sắp mưa rồi",nóng quá mưa sắp,nóng quá sắp mưa rồi .
+"như tranh thủy mặc ấy , đẹp quá",như tranh_thủy_mặc đẹp,như tranh thủy mặc đẹp đẹp quá .
+"nhiều bướm quá , có con đẹp quá kìa",bướm nhiều có con đẹp quá,"nhiều , quá có con đẹp quá niềm ."
+tệ đến thế kia à,tệ thế,tệ đến kia ai ?
+"ở đây lúc này , trời nóng quá",ở đây lúc này nóng quá,Bãi đây lúc này trời nóng quá .
+"ở đây lúc này , trời sắp mưa",ở đây lúc này mưa sắp,Bãi đây lúc này trời sắp mưa .
+số tác giả này nhận định khác hẳn,tác_giả này nhận_định khác hẳn,số tác giả này nhận định khác .
+đã bảo mà,bảo đã,bảo mà .
+một cái tát rất kêu,một tát rất kêu,một cái đó rất .
+"tiếng đấm , tiếng đá nhau bình bịch",đấm đá tiếng bình_bịch,tiếng Pháp tiếng đá nhau bình .
+họ đã bảo mà,họ bảo đã,họ bảo mà .
+phen này thì phải biết,phen này thì_phải biết,ngày này phải phải biết .
+lúc ấy có thể nghe thấy một cái tác rất kêu,lúc ấy tát nghe,lúc có thể nghe thấy một cái rất rất .
+lúc ấy có thể nghe thấy tiếng đấm đá nhau bình bịch,lúc ấy có_thể đấm_đá nghe bình_bịch,lúc có thể nghe thấy tiếng anh nhau bình xăng .
+đấm đá như thế cứ gọi là tan xương,đấm_đá như_thế tan xương,ngày đá như thế cứ gọi là là ai
+đại bác ùng oàng suốt đêm,đại_bác ùng_oàng suốt đêm,đại bác thích thích suốt đêm .
+tiếng ùng oàng của đại bác nghe thưa dần,tiếng đại_bác ùng_oàng nghe thưa dần,tiếng Pháp ngày đại bác sĩ nghe .
+có tiếng đại bác nổ ùng oàng từ xa,xa có_tiếng đại_bác ùng_oàng,có tiếng đại bác sĩ thích từ từ xa .
+điều ấy tôi biết rồi,điều ấy tôi biết rồi,điều tôi biết rồi .
+điều anh vừa nói ấy tôi biết rồi,điều anh vừa nói tôi biết,điều anh vừa nói tôi biết rồi không
+tôi đã xem trận ấy,tôi trận ấy đã xem,tôi xem trận trận .
+tôi đã xem đội ta đấu với đội bạn,tôi xem đội ta đội bạn đấu,tôi xem đội ta đấu với đội bạn .
+vì lợi ích chung ông ta đã xin từ chức,vì lợi_ích chung ông_ta từ_chức xin,vì lợi ích ông ông ta xin từ chức .
+Cụ Tú đã bạc hết cả tóc rồi,Cụ Tú tóc bạc hết,ngày ấm bạc hết tóc rồi .
+Cụ Tú tóc bạc hết cả rồi,Cụ Tú tóc bạc hết,ngày mai tóc bạc hết rồi .
+"ôi , cảnh ly biệt mà sao buồn vậy",ly_biệt mà_sao buồn,người cảnh ly biệt mà sao buồn .
+"anh Đức này , anh lấy tôi làm vợ nhé",anh Đức anh tôi lấy làm vợ,anh mặc này anh lấy tôi làm vợ
+"ông Chưởng , phó của cha tôi , nay đã lên tướng",ông Chưởng phó cha tôi nay lên tướng,"ông , , cha tôi nay lên ."
+"anh có biết ông ấy không , ông Văn ấy mà",anh ông ấy biết Văn,anh có biết ông ông là mà mà không
+"không ai nói gì , mọi người lảng dần ra",ai nói_gì không mọi người lảng dần,nói người người người làm gì
+"không ai nói gì , rồi mọi người lảng dần ra",ai nói_gì không mọi người lảng dần,nói rồi người người người làm gì
+không ai nói gì nhưng mọi người lảng dần ra,ai nói_gì không nhưng mọi người lảng dần,nói nhưng nhưng người người làm gì
+không ai nói gì nên mọi người lảng dần ra,ai nói_gì không nên mọi người lảng dần,nói nên nên người người làm gì
+tuy không ai nói gì nhưng mọi người lãng dần ra,tuy ai nói_gì không nhưng mọi người lãng dần,Người nói nhưng người người trong ngăn gì
+vì không ai nói gì nên mọi người lãng dần,vì ai nói_gì không nên mọi người lãng dần,vì nói nên người người trong gì
+đã bấy lâu nay bác tới nhà,đã bấy_lâu_nay bác tới nhà,Ông lâu nay bác tới nhà .
+"trẻ thời đi vắng , chợ thời xa",trẻ thời đi vắng chợ thời xa,"trẻ thời đi thang , thời gian ."
+"ao sâu nước cả , khôn chài cá",ao nước sâu khôn chài cá,Bãi sâu nước cả người .
+"vườn rộng rào thưa , khó duổi gà",vườn rộng rào thưa gà khó duổi,vườn rộng rào giậu khó
+"cải chửa ra cây , cà mới nụ",cải cây chửa ra cà nụ mới,Chúc thượng ra cây cà phê .
+"bầu vừa rụng rốn , mướp ra hoa",bầu rốn rụng mướp hoa ra,bầu vừa màu nhiều nhất ra hoa .
+đầu trò tiếp khách trầu không có,đầu_trò khách tiếp trầu_không có,đầu trò tiếp khách sạn có không
+"bác đến chơi đây , ta với ta",bác đến chơi đây ta với ta,bác đến chơi đây ta với ta .
+tôi cũng không biết,tôi không biết cũng,tôi cũng biết không
+sao anh lại nói thế,anh nói sao,sao anh nói .
+chuyện này nghiêm trọng đây,chuyện này nghiêm_trọng,chuyện này nghiêm nghiêm đây .
+nhưng ai biết mà sợ,biết ai mà sợ,nhưng biết mà sợ .
+sau đây là vài điểm cần nói rõ thêm,sau đây vài điểm nói rõ cần,sau đây là vài điểm nói .
+tôi không dính vào việc này,tôi dính không vào,tôi dính vào việc này không
+anh cũng đừng nghi ngờ gì anh ấy,anh nghi_ngờ đừng anh_ấy,anh cũng đừng nghi anh gì
+"đừng ra sân , ngoài ấy rét lắm",sân ra đừng ngoài ấy rét,đừng ra sân ngoài ngoài .
+"bà ấy đánh con chó dữ quá , làm như thế không có tác dụng giáo dục",bà ấy chó đánh quá như_thế tác_dụng không có,bà đánh con chó dữ quá làm như thế nào có dụng không không
+"tôi không muốn đi , vả lại đã muộn rồi",tôi đi không muốn vả_lại muộn rồi,tôi muốn đi lại muộn không ?
+cuốn Chí Phèo ở dưới chồng tạp chí,cuốn Chí_Phèo ở dưới tạp_chí,cuốn ngày ở ở dưới chồng tạp .
+dưới chồng tạp chí có cuốn Chí Phèo,dưới tạp_chí có cuốn Chí_Phèo,dưới chồng tạp chí có ngày
+chồng tạp chí ở trên cuốn Chí Phèo,tạp_chí trên cuốn Chí_Phèo,chồng tạp chí ở trên cuốn
+cái xe màu đỏ ấy mới là xe của tôi,xe màu đỏ là xe của tôi,cái xe màu đỏ là xe tôi .
+xe của tôi là cái màu đỏ ấy,xe của tôi màu đỏ,xe tôi là cái màu đỏ .
+ăn nhiều quá thì mới sinh bệnh chứ,ăn nhiều sinh_bệnh,ăn nhiều quá nhiều sinh bệnh ?
+"sinh bệnh đâu phải tại ăn , mà tại ăn nhiều quá đấy chứ",sinh_bệnh đâu phải tại ăn nhiều,sinh bệnh đâu phải tại ăn mà ăn ăn nhiều quá đấy .
+ai chứ nó thì không tin được,nó không tin,nó nó tin được không
+gà của ông Tư chết mất hai con,ông Tư gà hai chết,gà ông ngày chết mất hai con .
+anh ấy đã giết ông Ba,anh_ấy ông Ba giết,anh giết ông .
+anh ấy đã lấy tiền ông Ba,ông Ba anh_ấy lấy tiền,anh lấy tiền ông ấy .
+tôi không tiêu tiền của ông Ba,tôi ông Ba tiêu tiền_của không,tôi tiêu tiền ông không
+nó phải giải nhiều bài,nó nhiều bài phải giải,nó phải giải nhiều bài .
+"nó giải được năm bài , thì ba bài đúng",nó bài năm ba đúng,nó giải được năm bài ba ba .
+còn hai bài kia thì sai,còn hai sai,còn hai bài kia .
+anh ta biết đánh bóng bàn,anh_ta bóng_bàn đánh biết,anh ta biết đánh bóng bàn .
+trong khoa còn có người khác biết đánh bóng bàn,trong khoa người bóng_bàn đánh có,trong sắc còn có người khác biết đánh bóng rổ .
+năng lực chuyên môn của anh ta nói ra không tiện,nói anh_ta năng_lực chuyên_môn tiện không,Hệ lực anh môn anh ta nói ra không
+nói vào đề,nói vào_đề,nói vào đề .
+nói hết,nói hết,nói hết .
+nói vừa đủ,nói đủ vừa,nói vừa đủ .
+nói rõ ràng,nói rõ_ràng,nói rõ ràng .
+từ xóm bên bốc lên một cột khối,xóm bên cột khối bốc lên,từ nhìn bên cạnh lên một một tách .
+lá rụng trên thềm,trên thềm lá rụng,lá màu trên .
+chìa khóa này mở cửa kho,chìa_khóa này kho mở_cửa,chìa khóa này mở cửa ?
+có muỗi,muỗi có,có .
+còn tiền trong túi,túi tiền còn,còn tiền trong túi .
+trên tường treo một bức tranh,bức tranh trên tường,trên máy treo một bức tranh .
+con chó chạy ngoài sân,ngoài sân chó chạy,con chó chạy ngoài .
+thằng bé nhìn con hổ,thằng bé hổ nhìn,thằng bé nhìn con hổ .
+Nam lau bàn,Nam bàn lau,Nam lau bàn .
+Nam đóng bàn,Nam bàn đóng,Nam đóng bàn .
+Nam cho em bé cái kẹo,Nam em bé cho kẹo,Nam cho em bé cái .
+Nam đập cái cốc vỡ tan,Nam cốc đập vỡ,Nam đập cái cốc vỡ .
+Nam đánh cái chuông kêu boong boong,Nam chuông đánh boong_boong,Nam đánh cái chuông cái đó .
+Nam sai em đi mua thuốc lá,Nam em sai thuốc_lá mua,Nam sai em đi mua thuốc lá đa_. .
+gió mở tung cửa sổ,cửa_sổ gió mở,gió mở cửa cửa sổ .
+gió không nên mở tung cửa sổ,cửa_sổ gió mở không nên,gió nên mở cửa sổ không không
+cháu bé gầy yếu quá,bé gầy_yếu,Ông bé gầy yếu quá .
+chúng tôi rất thương cháu,chúng_tôi cháu thương,chúng tôi rất thương .
+nó rất sợ rắn,rắn nó sợ,nó rất sợ .
+con tê giác không khỏe bằng con voi,voi tê_giác khỏe không bằng,con trai giác không bằng con không
+anh ấy giỏi hơn,anh_ấy giỏi hơn,anh giỏi hơn .
+chương 1 là chương dài nhất của cuốn sách,chương 1 chương cuốn sách dài nhất,chương 1 là chương dài nhất cuốn .
+trung úy Dũng là chỉ huy đại đội chúng tôi,trung_úy Dũng đại_đội chúng_tôi chỉ_huy,trung là thích là chỉ đại đội chúng tôi .
+đây là chỗ họp thích hợp nhất,đây là chỗ họp thích_hợp nhất,đây là chỗ họp thích nhất nhất .
+chiếc xe khổ của vẫn mới hơn của tôi,xe anh mới hơn vẫn của tôi,chiếc xe buýt hơn hơn tôi tôi .
+chiều nay thế nào cũng mưa,chiều nay mưa thế_nào cũng,chiều nay thế nào cũng .
+sao anh nỡ làm thế,anh làm thế sao nỡ,sao anh làm làm thế .
+tôi cần biết ngày anh lên đường,ngày anh lên_đường tôi biết cần,tôi biết ngày anh lên đường .
+lần sau còn thể nữa thì tôi không để cho anh yên đâu,lần sau anh tôi để không yên,lần sau còn thể nữa tôi cho anh không
+tập truyện của anh là một kiệt tác,truyện anh kiệt_tác,tập sơ anh là là một tác .
+mọi người đứng dậy,mọi người đứng_dậy,người người đứng dậy .
+mọi người đứng dậy đi,mọi người đứng_dậy,người người đứng dậy đi .
+mọi người đứng dậy ư,mọi người đứng_dậy,người người đứng dậy .
+cảnh đẹp mà buồn,cảnh đẹp mà buồn,cảnh đẹp mà buồn .
+cảnh đẹp mà buồn làm sao,cảnh đẹp mà buồn làm_sao,cảnh đẹp mà buồn làm sao .
+tôi cấm anh hút thuốc lá,anh thuốc_lá hút tôi cấm,tôi anh anh hút thuốc lá đa_. .
+cha tôi cấm tôi hút thuốc lá,tôi hút thuốc_lá cha cấm,cha tôi người tôi hút thuốc lá
+tôi đã bõ thuốc lá,tôi thuốc_lá bõ,tôi thích thuốc lá .
+tôi cấm anh,tôi anh cấm,tôi nhìn anh .
+tôi cấm đấy,tôi cấm,tôi . đấy .
+tôi đã cấm anh kia rồi mà,tôi anh cấm,tôi người anh kia rồi mà .
+tôi cấm nó rồi,tôi nó cấm,tôi nhìn nó rồi .
+nó cấm anh à,nó anh cấm,nó anh ta anh .
+đề nghị các đồng chí yên lặng,đồng_chí đề_nghị yên_lặng,đề nghị đồng đồng yên .
+xin đề nghị các đồng chí yên lặng,xin đồng_chí đề_nghị yên_lặng,xin đề nghị đồng đồng yên yên .
+tôi gửi các bạn lời chào thân ái,tôi bạn gửi lời chào thân_ái,tôi gửi bạn lời chào thân .
+tôi xin gửi các bạn lời chào thân ái,tôi bạn gửi lời chào thân_ái,tôi xin gửi bạn lời chào thân .
+tôi xin cảm ơn,tôi cảm_ơn,tôi xin cảm ơn .
+các con không được cãi nhau nữa,con cãi nhau không được,con được không nhau không không
+anh kê cái bàn ấy ra đây cho đẹp,anh bàn kê đây đẹp,anh ta cái bàn ra đây cho đẹp .
+bác vào chơi xơi nước ạ,bác vào nước xơi,bác vào chơi nước nước không
+cái bông hoa này vẽ to quá,hoa này vẽ to,cái bông hoa này hư to quá .
+đường sá lầy lội kinh người,đường_sá lầy_lội kinh,đường ngày thích nước kinh người .
+chính anh làm hỏng việc chứ ai,anh làm hỏng,chính anh làm hỏng việc ?
+làm như thế cũng được chứ sao,làm như_thế được chứ sao,làm như thế cũng được sao .
+lại muốn vòi tiền nữa chứ gì,muốn tiền chứ gì,muốn thử tiền tiền nữa .
+anh phê bình hay mạt sát tôi đấy,anh tôi phê_bình mạt_sát,anh phê bình hay bình sát tôi .
+con hay con mèo đánh vỡ bình hoa,con hay con mèo bình hoa vỡ,con hay con mèo đánh bại bình hoa .
+cậu thích chó hơn hay mèo hơn,cậu chó mèo thích hơn,cậu thích chó hơn hay mèo hơn .
+Nam tặng em bé kẹo hay nước hoa,kẹo hay nước_hoa bé Nam tặng,Nam tặng em bé nước hay nước hoa .
+mình đi xe lửa hay máy bay,xe_lửa hay máy_bay mình đi,mình đi xe lửa hay máy bay .
+cuộc họp hoãn lại một tuần hay nửa tháng,họp hoãn một tuần hay nửa tháng,cuộc họp hoãn một tuần hay nửa tháng .
+ông có diêm không,ông diêm có,ông có .
+con muốn ăn đòn phải không,con đòn muốn,con muốn ăn phải phải không ?
+mày có câm cái mồm đi không,mày mồm câm,mày có cái cái đi đi đi không
+ông cho tôi xin tí lửa,ông lửa tôi xin,ông cho tôi xin lỗi .
+con hãy ngừng ngay cái việc đáng đánh đòn ấy,ngừng ngay việc đáng đánh_đòn,con ngừng là cái việc đáng đánh đánh cắp .
+mày câm cái mồm đi,mày mồm câm,mày ngày cái mồm đi .
+bỏ xuống đây,bỏ xuống đây,bỏ xuống đây .
+ăn gì to lớn đẫy đà làm sao,ăn gì to_lớn đẫy_đà làm_sao,ăn to lớn làm làm làm sao gì
+thế thì có khổ cho tôi không,thế_thì tôi khổ,có sẵn cho tôi không
+người đâu mà vô tâm,người đâu mà vô_tâm,người đâu mà .
+tổ quốc có bao giờ đẹp thế này chăng,tổ_quốc có bao_giờ đẹp thế_này chăng,ngày quốc có bao giờ đẹp này này .
+"nhằm thẳng quân thù , bắn",nhằm quân_thù bắn,Ông thẳng người vợ .
+"mây ơi , hãy ngừng trôi",mây trôi hãy ngừng,Ông ơi ngừng trôi trôi .
+"lá ơi , đừng rụng nữa",lá ơi rụng đừng,lá ơi đừng bạn nữa .
+"đừng xanh như lá , bạc như vôi",xanh như lá bạc như vôi đừng,đừng xanh như lá bạc như như .
+hãy tươi mãi màu xanh tươi ánh thép,màu xanh_tươi tươi mãi ánh thép hãy,tươi màu màu xanh xanh tươi .
+xin các bạn giữ trật tự,xin bạn trật_tự,xin bạn giữ giữ tự .
+các bạn giữ trật tự,bạn trật_tự,bạn giữ trật tự .
+các bạn có giữ trật tự không nào,bạn trật_tự không,bạn có giữ máy tự không
+anh ta có tài mà chẳng có đức,anh_ta tài có đức chẳng có,anh ta có tài mà có có .
+việc này khó lắm đấy,việc này khó lắm đấy,việc này này khó đấy .
+thế có khổ không,thế khổ có,có có 3 không
+những ngày tôi đang sống đáng sống bao nhiêu,những ngày tôi sống đáng sống bao_nhiêu,ngày tôi sống đáng sống bao nhiêu .
+đẹp quá nhỉ,đẹp quá,đẹp quá .
+cuốn truyện này rất hay,cuốn truyện này hay,cuốn ngày này rất hay .
+cuốn truyện này không hay,cuốn truyện này hay không,cuốn ngày này không
+cuốn truyện này không hay lắm,cuốn truyện này hay không,cuốn ngày này hay không
+thanh này không dài bằng thanh kia,thanh này thanh kia không dài bằng,thanh này dài bằng thanh không
+thanh này ngắn hơn thanh kia,thanh này thanh kia ngắn hơn,thanh này ngắn hơn thanh .
+"rẻ thì có rẻ , nhưng không đẹp",rẻ thì_có rẻ nhưng đẹp không,rẻ có rẻ nhưng không
+"nó có giận anh thật , nhưng không ghét anh đâu",anh nó giận có nhưng ghét không,nó có giận anh thật nhưng anh không
+cháu đã làm bài thi toán,cháu bài thi toán làm đã,ngày làm bài thi toán .
+bài thi toán cháu được nửa điểm,bài thi toán cháu nửa điểm,bài thi toán nước được nửa điểm .
+vì thế là nhiều đối với cháu,vì_thế đối_với cháu nhiều,mở thế là nhiều đối với với .
+cháu kén quá đấy,cháu kén quá,ngày kén quá đấy .
+còn bạc còn tiền còn đệ tử,bạc còn tiền còn đệ_tử còn,còn bạc còn tiền còn .
+Nam trêu em bé,bé Nam trêu,Nam ngày em ai
+em bé khóc,bé khóc,em bé khóc .
+gió đánh cành tre,cành tre gió đánh,gió đánh cắp .
+"gió thổi , mây bay",thổi gió bay mây,gió thổi mây bay .
+công việc đang bộn bề,công_việc bộn_bề,công việc thích .
+mọi lí thuyết đều xám,lí_thuyết mọi xám đều,lí lí thuyết đều .
+Nam là học sinh giỏi,Nam học_sinh giỏi,Nam là học sinh giỏi .
+đáng tiếc thật,thật tiếc,đáng tiếc thật .
+"đèn đêm đã bật , sân bay lại bắt đầu làm việc",đèn đêm bật sân_bay bắt_đầu làm_việc,đèn đêm bật sân bay bắt đầu làm việc .
+"vào đâu tre cũng sống , ở đâu tre cũng xanh tốt",vào đâu tre sống đâu tre xanh tốt,vào đâu ngày cũng sống ở đâu cũng cũng xanh .
+"nước reo quanh chân lúa , lúa rung lên , lòng người cũng rung lên",nước quanh chân lúa reo lúa rung lòng người rung,"nước reo quanh chân , , lên , người người cũng lên ai"
+"ngoài đình , trống lại thúc , mõ lại khua , tù và rúc liên thanh bất chỉ",ngoài đình trống thúc mõ khua tù_và liên_thanh rúc,"ngoài đình , người , suối , và nước hoa thanh thanh"
+"cằm ông bạnh ra , mắt ông trợn trừng , cả người ông như một pho tượng bằng đồng đen cuồn cuộn những bắp thịt",cằm ông bạnh ra mắt trợn_trừng cả người pho tượng bằng đồng_đen cuồn_cuộn bắp_thịt,"Ông ông , ra tủ ông ông người ông người như một một bằng vải bằng vải nhám ."
+"những chiếc ô tô chạy đi , chạy lại như những con thoi , máy bay phản lực rít ào ào và len lỏi giữa tất cả những ô tô , máy bay ấy có một chiếc xe đạp ba bánh",ô_tô chạy đi chạy như con_thoi máy_bay_phản_lực rít và len_lỏi máy_bay chiếc xe_đạp ba bánh có,chiếc ô tô chạy đi lại một cách một chiếc xe đạp ba .
+"cái Tý hai hàng nước mắt ròng ròng , hôn hít các em một lượt , rồi lủi thủi , nó đội mê nón trên đầu và cắp gói áo vào nách",Tý nước_mắt ròng_ròng em hôn_hít nón đội mê trên đầu gói áo vào nách cắp,"cái đó hai hàng nước mắt nước cho một nó , nó và trên và và cao và mẹ chồng vào vào vào ."
+"nước ta là một , dân tộc ta là một",nước một dân_tộc một,nước ta là một dân là ta là một .
+"nhân dân như nước , bộ đội như cá",nhân_dân nước bộ_đội cá,nhân dân như nước bộ bộ như tôm .
+mọi người đi rồi chỉ còn thằng bé Tun ở nhà,người đi chỉ còn thằng bé Tun nhà ở,người đi rồi còn sót thằng bé ở ở nhà .
+hoa bưởi thơm rồi : đêm đã khuya,hoa bưởi thơm đêm khuya,hoa quả rồi rồi ra đêm .
+Lương bật đèn pin nhìn đồng hồ tay : hai giơ rưỡi sáng,Lương đèn_pin bật đồng_hồ tay nhìn giờ hai rưỡi sáng,VUi bật đèn pin nhìn đồng hồ tay hai hai rưỡi .
+"bên vệ đường có hai cha con làm ruộng : cha đánh cày , con đập đất",vệ đường cha_con làm_ruộng hai cha cày đánh con đất đập,bên vệ đường có hai con làm làm làm nó đánh đánh hổ con trai .
+chị Hoàng chạy lại buýp phê lấy một quyển sách bìa dày gáy da đem lại,Hoàng sách một lấy bìa dày da gáy đem,Bãi đậu chạy phê phê lấy một sách sách kiểu lục địa .
+mình đọc hay tôi đọc,mình đọc hay tôi đọc,mình đọc hay tôi đọc .
+hoặc là chúng ta phải nghĩ tới nhân dân ; hoặc là chúng ta chỉ lo lắng cho riêng mình,chúng_ta nhân_dân nghĩ chúng_ta mình lo_lắng,hoặc là chúng ta phải nghĩ tới nhân là hoặc là lắng cho lo lắng .
+chợ không họp vì không phải phiên,chợ không họp vì không phải phiên,ngày không không phải không
+người ta đã yêu mến anh là vì thế,người_ta anh yêu_mến,người ta yêu mèo anh là là .
+"hai mục đích khác nhau , nên phương pháp khoa học và kỹ thuật để đạt đến mục đích cũng khác nhau",mục_đích hai khác_nhau phương_pháp khoa_học kỹ_thuật đạt mục_đích khác_nhau,hai mục đích khác nhau nên anh pháp học và đạt đến đến bunny đến khác .
+"em đã sống , bởi vì em chiến thắng",em sống bởi_vì em chiến thắng,em sống bởi vì em chiến thắng .
+"hễ tôi hơi động vào mình nó , nó lại lè lưỡi ra y như thường ngày",tôi hơi động nó nó lè lưỡi,tôi hơi động nó vào nó nó ra nó ra như thế nào .
+thời đại biến đổi thì văn học cũng biến đổi,thời_đại biến_đổi văn_học biến_đổi,thời đại biến đổi văn học cũng biến .
+bố ạ ! nếu thế thì con đã gặp anh Sạ,bố con Sạ gặp,bố mở nắp thế nào gặp anh ta .
+"miễn là đứng trên lập trường tư tưởng đại chúng nhân dân mà giải quyết thì ta vẫn có thể vận dụng mọi hình thức , ta vẫn hết sức tự do trong sự lựa chọn đề tài",trên lập_trường tư_tưởng đại_chúng nhân_dân mà giải_quyết thì ta hình_thức vận_dụng ta tự_do lựa_chọn đề_tài,cái là đứng trên lập tự hết trong ngăn trong đề chung đề .
+văn có hay tác phẩm mới có giá trị,văn có tác_phẩm giá_trị có,văn có hay tác phẩm có giá có giá có
+Việt Minh mà lên được thì dân đỡ khổ ông nhỉ,Việt_Minh lên thì dân khổ đỡ,Việt Nam mà lên được dân ca ông brown .
+tuy rất đẹp nhưng mùa nào thức ấy,tđẹp nhưng mùa nào thức ấy,Chúc rất đẹp nhưng mùa thức
+tuy miệng cười nói vậy mà bụng ông cũng rối bời lên,miệng cười_nói vậy_mà bụng ông rối_bời,Hoa miệng cười nói mà mà ông cũng đuổi lên .
+"mặc dù vậy đối với gia đình vợ , Thứ vẫn cố ý không thân mật lắm",đối_với gia_đình vợ Thứ thân_mật cố_ý không,"mặc dù vậy đối với gia đình gia đình , thân thân thân không"
+"chiếc xe càng đến gần phố Hàng Cót , Phượng càng hồi hộp",xe đến gần phố Hàng_Cót Phượng hồi_hộp,chiếc xe càng đến gần phố phố nó càng càng .
+"ngoài kia tiếng gõ cửa mạnh bao nhiêu , trong này trống ngực tôi mạnh bấy nhiêu",ngoài kia tiếng gõ_cửa mạnh bao_nhiêu trong này trống_ngực tôi mạnh bấy_nhiêu,ngoài kia tiếng cửa cửa bao nhiêu trong trong này trong ngăn tôi thất
+giai cấp nào nắm quyền sở hữu về tư liệu sản xuất thì giai cấp đó là giai cấp thống trị,giai_cấp quyền_sở_hữu tư_liệu_sản_xuất nắm giai_cấp thống_trị,"Bạn cấp , sở sở về sản liệu sản xuất đó là cấp là cấp là ai"
+càng đi xuống phong cách càng quen mắt,đi xuống phong_cách quen mắt,càng đi xuống xe cách càng quen .
+tôi cố nói rất tự nhiên để anh không một chút nghi ngờ,tôi tự_nhiên nói anh không một_chút nghi_ngờ,tôi muốn rất tự nhiên anh không chút không không
+"để cho mẹ yên tâm , cô thường viết thư cho mẹ",mẹ yên_tâm cô thường thư cho mẹ viết,cho mẹ yên tâm cô thường thư thư cho mẹ .
+anh đánh đàn cho tôi nghe,anh đàn đánh tôi nghe,anh đánh đàn cho tôi nghe .
+"vô luận kẻ địch hung bạo thế nào , hễ đụng vào lực lượng đó thì địch nào cũng phải tan rã",vô_luận địch hung_bạo lực_lượng đụng thì địch tan_rã,"VUi kẻ , sư , thế nào phòng vào đó trưng đó phải đó phải lứa phải không ?"
+"đương nhiên , không phải thơ nào cũng cách mạng cả , nhưng có cách mạng thì có thơ",đương_nhiên không phải thơ nào cách_mạng cả nhưng có cách_mạng thì_có thơ,Bãi nhiên phải thơ cũng cách nhưng nhưng có cách có có có có
+"càng chiến đấu oanh liệt , càng thắng lợi giòn giã , càng sản xuất càng xây dựng khỏe bao nhiêu , nhân dân ta càng yêu quý văn nghệ bấy nhiêu , bởi vì văn nghệ là tinh hoa của cuộc sống , là một sức mạnh , là một vũ khí chiến đấu và để chiến thắng",oanh_liệt chiến_đấu giòn_giã thắng_lợi sản_xuất xây_dựng khỏe nhân_dân văn_nghệ yêu_quý bởi_vì văn_nghệ tinh_hoa cuộc_sống là sức_mạnh vũ_khí chiến_đấu chiến_thắng,"càng chiến , tốt càng càng là một nghệ một nghệ thuật chiến thuật chiến thắng ."
+"nhà nước của chúng ta thật sự dân chủ , vì nhà nước đó thực sự là của dân , sứ mạng lịch sử của nó là huy động lực lượng của nhân dân để xây dựng xã hội mới , đời sống mới , con người mới",nhà_nước dân_chủ nhà_nước của dân lực_lượng nhân_dân huy_động xã_hội mới xây_dựng đời_sống mới con_người mới,nhà nước chúng ta thật dân và cao hội atlanta người .
+"cái cảnh trăng tròn , gió mát , hồ lặng , trời xanh của trung thu , lại làm cho các cháu vui cười hớn hở",trăng_tròn gió mát hồ lặng trời xanh trung_thu các cháu vui_cười hớn_hở,"cái cảnh , Main , mát , trời , trời , cho vui lòng cho nó ."
+Trời ấm áp,Trời ấm_áp,Trời ấm áp .
+Không khí êm ả và trong sạch,Không_khí êm_ả trong_sạch,"khí , suối và trong trong"
+"ngoài xa , dòng sông lào xào vỗ sóng",xa dòng_sông sóng vỗ,ngoài xa dòng sông tốt thích quá .
+Gió chạy loạt soạt trong cỏ,Gió loạt_soạt chạy trong cỏ,ngày chạy sông động trong trong .
+"trăng đã lên cao , đêm đã khuya lắm",trăng cao đêm khuya,mở lên cao đêm .
+muốn ấm no thì phải làm gì,ấm_no làm_gì,muốn ấm là phải làm làm gì
+Phải làm thế nào,làm thế_nào,Phải làm thế nào .
+Phải tăng gia sản xuất,tăng_gia_sản_xuất Phải,Âm tăng gia sản xuất .
+"đợi A Phủ nói xong với vợ , anh Liên thân mật hỏi : Tây bắt A Phủ mấy hôm",A_Phủ nói xong Liên thân_mật hỏi Tây A_Phủ bắt hôm mấy,"đợi , nói nói với vợ anh Hirayama anh thân hỏi thân bắt chước nó ."
+Làm sao mà trốn về được,trốn về Làm_sao,Làm sao mà về về được .
+"nó làm ra vẻ ngạc nhiên , không hề biết gì",nó ngạc_nhiên biết không gì,nó làm ra vẻ ngạc nhiên không biết gì
+"văn học nghệ thuật là gì , xưa nay người ta đã định nghĩa nhiều rồi",văn_học nghệ_thuật xưa_nay người_ta đã định_nghĩa,văn học nghệ thuật là ghế nay người ta ra nhiều sản nhiều gì
+"dưới cờ Việt Minh , đồng bào hãy dũng cảm tiến lên",dưới cờ Việt_Minh đồng_bào hãy dũng_cảm tiến lên,"dưới , Việt Nam đồng quản hàng cảm lạnh ."
+"từ bấy giờ đến bây giờ , hơn sáu năm trời rồi",bấy_giờ bây_giờ hơn sáu năm,từ bấy giờ đến bây giờ hơn sáu năm rồi không ?
+Biết bao nhiêu là sự đổi thay,Biết_bao_nhiêu là đổi_thay,ngày bao nhiêu là sự đổi thay .
+"thật vĩ đại , người chiến sĩ trong gian khổ nghìn trùng càng cao vời vợi ý chí diệt thù cứu nước",vĩ_đại chiến_sĩ trong gian_khổ nghìn_trùng cao vời_vợi ý_chí thù diệt nước cứu,thật trong đại người chiến chiến trong trong tủ trong tủ cao 411 cao hơn cao su nó .
+"yêu Bác , lòng ta trong sách hơn",Bác yêu lòng ta trong sách hơn,yêu Bác lòng ta trong trong hơn .
+"nỗi niềm xưa , nghĩ mà thương",nỗi_niềm xưa thương nghĩ,gió niềm là nghĩ nghĩ mà .
+"ôi chao , những việc làm mở đường , tạo lối đi cho kẻ đến sau bao giờ cũng nghiêm trang và khó nhọc",việc_làm mở_đường lối đi tạo cho kẻ đến sau bao_giờ nghiêm_trang và khó_nhọc,"người , làm việc mở tạo cho đi cho đến cho đến sau giờ cũng và trang và khó ."
+"nói tóm lại , mỗi cán bộ , mỗi hội viên phải học lí luận , phải đem lí luận áp dụng vào thực tế",nói_tóm_lại cán_bộ hội_viên lí_luận phải học lí_luận phải đem thực_tế áp_dụng,"ted , bộ phận phải phải học phải luận phải lí do và đạt dụng vào vào ."
+"trong cuộc họp , tôi đã nêu câu hỏi ấy lên , câu hỏi quan trọng nhất",trong cuộc họp tôi đã câu_hỏi nêu nhất quan_trọng,trong cuộc họp tôi câu hỏi câu hỏi câu hỏi quan trọng nhất .
+"những đòn tre , những thanh tre , những liếp nứa đã bắc qua cầu , đã mở đường cho anh bộ đội tiến lên , nước Việt Nam tiến lên",đòn tre thanh tre liếp nứa cầu bắc bộ_đội mở_đường tiến lên Việt_Nam tiến,"Không , thanh thanh , tốt cho bạn Manila cho bộ lên núi nước trả lên ai"
+"từng bụi tre , vườn chè , vườn cọ , con ngòi , đám ruộng đã quen thuộc , đáng yêu không khác gì nơi quê hương mình rồi",bụi tre vườn chè vườn cọ ngòi ruộng quen_thuộc yêu không khác_gì nơi quê_hương mình,"Bãi , , , , con trai con , , tôi sớm khác ngoại mình gì"
+"tre , nứa , mai , vầu giúp người trăm nghìn công việc khác nhau",tre nứa mai vầu người trăm_nghìn công_việc khác_nhau giúp,"ngày , mai giúp đỡ người trăm công công việc khác ."
+"cán bộ của Đảng , của Nhà nước và của các đoàn thể nhân dân , đảng viên và đoàn viên thanh niên lao động cần phải xung phong gương mẫu trong sản xuất và công tác",cán_bộ Đảng Nhà_nước đoàn_thể nhân_dân đảng_viên và đoàn_viên thanh_niên lao_động gương_mẫu xung_phong trong sản_xuất và công_tác,"VUi bộ , nước nước nước và đạt phải là một trong sản trong sản xuất và công ."
+"thân tôi khổ , thân Ngói cũng khổ",thân tôi khổ thân Ngói khổ,thân tôi người thân mình cũng .
+"tuy vậy , làm thơ không phải dễ",tuy_vậy làm thơ không phải dễ,Ở vậy làm phải phải không không
+sáng tạo là vấn đề rất quan trọng ; không sáng tạo không làm cách mạng được,sáng_tạo vấn_đề quan_trọng không sáng_tạo không làm cách_mạng được,sáng tạo là vấn đề rất quan trọng không không nổi cách được không
+phải đẩy mạnh tốc độ cơ giới hóa nông nghiệp ; đẩy mạnh cải tạo giống gia súc và cây trồng nhằm thực hiện thâm canh trên toàn bộ diện tích trồng trọt,tốc_độ cơ_giới_hóa nông_nghiệp đẩy_mạnh giống gia_súc và cây_trồng cải_tạo thực_hiện thâm_canh trên toàn_bộ diện_tích trồng_trọt,phải đẩy mạnh tốc độ cơ bắp và bưu trên và trên bộ phận xe buýt .
+"tôi chào rồi hỏi : "" Đi chợ huyện nào , ông làm ơn chỉ giúp tôi """,tôi chào hỏi Đi chợ huyện nào ông chỉ giúp tôi làm_ơn,tôi chào rồi hỏi tôi người đó ông làm ơn làm ơn giúp tôi .
+"anh ta bày cho tôi một cách : đứng đợi đấy , gặp ai gánh hàng đi chợ thì đi theo",anh_ta tôi một_cách bày đứng đợi ai gánh hàng gặp chợ đi đi theo,anh ta cho tôi một cách nahnh đứng đợi cách đi hàng đi đi đi đi đi
+"những chuyện vui , chuyện buồn , chuyện gia đình , chuyện hàng xóm , … kể mãi không hết",chuyện vui chuyện buồn chuyện gia_đình chuyện hàng_xóm kể mãi không hết,chuyện vui chuyện jack chuyện chuyện gia đình chuyện hàng hàng anh ta không ?
+anh lấy áo … lấy chăn tôi … mặc vào … mặc đi,anh áo lấy chăn tôi lấy mặc vào mặc đi,anh lấy áo lấy lấy tôi tôi mặc mặc vào mặc đi mặc .
+chồng chị - anh Nguyễn Văn Dậu - tuy mới 26 tuổi nhưng đã học nghề làm ruộng đến mười bảy năm,chồng chị Nguyễn_Văn_Dậu tuy mới 26 tuổi nhưng học nghề làm_ruộng năm mười_bảy,Bãi đậu - anh ta là một kinh doanh nhưng anh nhưng anh làm đến mười bảy .
+thế hai bác đã đặt tên cháu chưa,hai bác tên cháu đặt chưa,hai hai bác đặt tên .
+tôi sẽ thi hành nhiệm vụ - người chiến sĩ nói,tôi nhiệm_vụ thi_hành chiến_sĩ nói,tôi thi hành nhiệm vụ người người chiến chiến sĩ .
+"sau khi đến được ba ngày , anh hỏi tôi "" Anh dân , anh có biết viết chữ quốc ngữ không ? """,ba ngày được anh tôi hỏi Anh dân chữ_quốc_ngữ biết viết không,sau khi đến được ba anh ngày tôi còn anh có biết tên có sẵn không ?
+"Tôi hơi thẹn nhưng trả lời thành thật : "" không , tôi không biết """,Tôi thẹn nhưng trả_lời thành_thật không,Tôi hơi nhưng nhưng trả lời thành thật tôi giới biết không không
+"mỗi ngày thương lái mua ít nhất 6 tấn chuối lùn còn xanh ở Quảng Ngãi , ngâm vào bể pha hóa chất trước khi đóng gói đưa đi tiêu thụ",ngày thương_lái 6 tấn chuối_lùn xanh mua Quảng_Ngãi hóa_chất ngâm trước đóng_gói tiêu_thụ,ngày ngày người mua ít nhất cho một cách nahnh chóng cho khi mang đóng gói đi denvr đi .
+"liên tục trong hai tuần qua , nhiều thương lái thuê hàng chục lao động từ các tỉnh phía Bắc vào xã Tịnh Hà , huyện Sơn Tịnh , nơi có hàng trăm hộc dân trồng chuối lùn ven sông Trà KHúc , để mở đại lý thu mua chuối lùn còn xanh xuất sang Trung Quốc",tuần hai liên_tục thương_lái hục lao_động thuê từ các tỉnh phía Bắc vào Tịnh_Hà Sơn_Tịnh có hàng trăm hộc dân chuối_lùn trồng ven sông Trà KHúc đại_lý mở chuối_lùn còn xanh thu_mua xuất Trung_Quốc,liên tục trong hai tuần nhiều nhất nó tạo cho một chút xuất xuất .
+"Ông Hoàng Văn Thiện cho biết , mỗi buổi sáng , ông chủ người Trung Quốc mang thùng catton đựng đầy các lọ nhựa hóa chất để hòa vào bể dã chiến phủ bạt đầy nước",Hoàng_Văn_Thiện cho_biết buổi_sáng chủ Trung_Quốc thùng catton mang lọ nhựa hóa_chất đựng hòa vào bể dã_chiến phủ bạt đầy nước,Ông cho bạn cho biết tên buổi sáng vào ngày mai .

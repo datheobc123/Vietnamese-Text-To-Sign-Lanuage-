@@ -60,7 +60,9 @@ A reproducible, modular end-to-end framework for translating natural Vietnamese 
 .
 ├── README.md                              # Project documentation (this file)
 ├── docs/
-│   └── REPRODUCIBILITY.md                 # Reviewer/Editor reproducibility guide & verified tables
+│   ├── REPRODUCIBILITY.md                 # Reviewer/Editor reproducibility guide & verified tables
+│   ├── text2gloss_results_report.pdf      # Leak-free Text-to-Gloss experimental report (PDF)
+│   └── text2gloss_results_report.tex      # LaTeX source for the experimental report
 ├── pyproject.toml                         # Editable package & pytest configuration
 ├── requirements.txt                       # Tested Python dependencies
 ├── environment.yml                        # Conda environment specification
@@ -89,11 +91,14 @@ A reproducible, modular end-to-end framework for translating natural Vietnamese 
 │   │   ├── dataset_stats.py               # Dictionary & Corpus-Vie-VSL-10K statistics
 │   │   ├── prepare_dictionary.py          # Rebuild `test.json` from `vnDiSL_normalized.csv`
 │   │   ├── split_corpus.py                # Deterministic 80/20 train/test split (seed=42)
+│   │   ├── split_corpus_leakfree.py       # Deduplicated, 0%-overlap splits for VSL-10K & VSL-1k3
 │   │   └── build_faiss_index.py           # Rebuild PhoBERT FAISS `phrases.index` & `sentences.txt`
 │   ├── train/
 │   │   ├── train_vit5.py                  # Fine-tune ViT5-base / ViT5-large (Seq2SeqTrainer)
 │   │   ├── train_bartpho.py               # Fine-tune BARTpho-syllable / BARTpho-word
-│   │   └── train_seq2seq.py               # Train BiGRU + Attention Seq2Seq baseline
+│   │   ├── train_seq2seq.py               # Train BiGRU + Attention Seq2Seq baseline
+│   │   ├── train_text2gloss_hf.py         # Unified leak-free trainer/evaluator (ViT5/BARTpho/PhoBERT)
+│   │   └── train_text2gloss_seq2seq.py    # Unified leak-free BiGRU+Attention trainer/evaluator
 │   └── eval/
 │       ├── infer_text2gloss.py            # Batch Text-to-Gloss inference (configurable beam width)
 │       ├── evaluate_text2gloss.py         # Compute WER, BLEU, ROUGE-1/2/L (single CSV or table)
@@ -103,7 +108,8 @@ A reproducible, modular end-to-end framework for translating natural Vietnamese 
 ├── data/
 │   ├── Corpus-Vie-VSL-10k/                # 10,000-pair Vietnamese <-> VSL parallel corpus
 │   ├── Corpus-Vie-VSL-1k3/                # 1.3K benchmark evaluation split
-│   ├── benchmarks/                        # Precomputed model & beam-ablation prediction CSVs
+│   ├── splits_leakfree/                   # Audited 0%-overlap splits (`audit_report.json` + CSVs)
+│   ├── benchmarks/                        # Legacy & leak-free prediction CSVs + summary JSON/CSV
 │   ├── dictionary/                        # `test.json` (4,360 entries) & `vnDiSL_normalized.csv`
 │   ├── semantic/                          # Prebuilt `phrases.index` & `sentences.txt`
 │   ├── sample_poses/                      # 12 curated `.pose` clips for immediate smoke testing
@@ -180,7 +186,7 @@ Large binary artifacts exceed GitHub's 100 MB file limit and are hosted external
 
 | Asset | Size | Target Location (Default) | Environment Override | Download Link |
 | :--- | ---: | :--- | :--- | :--- |
-| Fine-tuned ViT5-base Text-to-Gloss checkpoint | ~868 MB | `models/vit5_sign_grammar/` | `VSL_MODEL_DIR` | `[TODO: Add Hugging Face / Google Drive URL]` |
+| Leak-free Text-to-Gloss Checkpoints (ViT5-base/large, BARTpho, PhoBERT2PhoBERT, Seq2Seq — VSL-10K & VSL-1k3) | ~16 GB (all) / ~868 MB (`vit5_base`) | `models/vit5_sign_grammar/` (or `models/vsl10k/...`) | `VSL_MODEL_DIR` | `[TODO: Add Google Drive URL]` |
 | Full VSL Pose Keypoint Library (4,374 `.pose` files, `pose-format`) | ~17 GB | `data/poses/` | `VSL_POSE_DIR` | [Google Drive (`pose_format.zip`)](https://drive.google.com/file/d/1--kB4G0R-iYWNw-WOa45FrboKPbWPvwE/view?usp=sharing) |
 | PhoBERT Semantic Embedding Model | ~518 MB | Auto-downloaded from HF Hub | `VSL_SEMANTIC_MODEL` | [`VoVanPhuc/sup-SimCSE-VietNamese-phobert-base`](https://huggingface.co/VoVanPhuc/sup-SimCSE-VietNamese-phobert-base) |
 
@@ -267,41 +273,100 @@ python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/beam_
 | `b=7` (`result-b7`) | 2,000 | 1.11 | 98.10 | 99.52 | 99.09 | 99.39 |
 | `b=10` (`result-b10`) | 2,000 | 1.11 | 98.08 | 99.52 | 99.07 | 99.38 |
 
-### 7.3 Training Models from Scratch / Fine-Tuning
-```bash
-# Deterministic 80/20 split of Corpus-Vie-VSL-10K (seed=42 -> 8,000 train / 2,000 test)
-python scripts/data/split_corpus.py --output-dir data/splits
+### 7.3 Leak-Free Text-to-Gloss Re-Evaluation (VSL-10K & VSL-1k3, Zero Data Leakage)
 
-# 1. Fine-tune ViT5-base (or VietAI/vit5-large)
+> Full Vietnamese LaTeX/PDF report with detailed methodological notes: [`docs/text2gloss_results_report.pdf`](docs/text2gloss_results_report.pdf) | Machine-readable summary: [`data/benchmarks/leakfree_master_summary.json`](data/benchmarks/leakfree_master_summary.json)
+
+Auditing both corpora via normalized punctuation-free `group_key` (`scripts/data/split_corpus_leakfree.py`, `data/splits_leakfree/audit_report.json`) uncovered **645** duplicates in `VSL-10K` (9.85% leakage under a naive 80/20 split), **25** empty rows + **524** duplicates (42.2%) in `VSL-1k3`, and **3** cross-corpus overlapping sentences (`"cha nào con nấy"`, `"có đau không"`, `"vâng tôi biết"`). After strict deduplication and cross-corpus filtering (`seed=42`, verified **0.00% overlap** across all 7 split pairs):
+- **VSL-10K (9,352 unique pairs)**: `6,733` train / `748` val / `1,871` test (early stopping strictly on `val`).
+- **VSL-1k3 (717 unique pairs)**: `502` train / `72` val / `143` test (0% overlap with VSL-10K and between splits).
+- **PhoBERT2PhoBERT note**: Because `vinai/phobert-base(-v2)` are gated on HF Hub, `PhoBERT2PhoBERT` (`EncoderDecoderModel`) is initialized from the public PhoBERT backbone already used in this project (`VoVanPhuc/sup-SimCSE-VietNamese-phobert-base`).
+
+Reproduce all leak-free tables directly from the bundled prediction CSVs:
+```bash
+python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/leakfree_vsl10k --mode vietnamese
+python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/leakfree_vsl10k_to_1k3 --mode vietnamese --space-norm
+python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/leakfree_vsl1k3 --mode vietnamese
+python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/leakfree_vsl1k3 --mode vietnamese --space-norm
+python scripts/eval/evaluate_text2gloss.py --benchmark-dir data/benchmarks/leakfree_beam_ablation --mode vietnamese
+```
+
+#### (a) In-Domain `VSL-10K` Leak-Free Test (`N = 1,871`, `--mode vietnamese`, `num_beams = 5`)
+
+| Model | Params (M) | Best Epoch | WER (%) ↓ | BLEU (%) ↑ | ROUGE-1 (%) ↑ | ROUGE-2 (%) ↑ | ROUGE-L (%) ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ViT5-large** (`VietAI/vit5-large`) | 791.3 | 3 | **1.84** | **96.98** | 99.13 | 98.31 | 99.01 |
+| **ViT5-base** (`VietAI/vit5-base`) | 226.0 | 4 | 1.86 | 96.80 | **99.21** | **98.37** | **99.07** |
+| **BARTpho-word** (`vinai/bartpho-word`) | 420.4 | 4 | 2.32 | 95.99 | 99.08 | 98.11 | 98.89 |
+| **BARTpho-syllable** (`vinai/bartpho-syllable`) | 395.8 | 6 | 2.47 | 95.87 | 98.95 | 97.83 | 98.76 |
+| **PhoBERT2PhoBERT** (`sup-SimCSE-phobert-base`) | 298.4 | 12 | 4.75 | 90.97 | 97.17 | 95.01 | 97.02 |
+| **BiGRU + Attention Seq2Seq** (scratch) | 14.2 | 8 | 13.98 | 73.98 | 91.45 | 86.28 | 91.09 |
+
+#### (b) Cross-Domain Zero-Shot `VSL-10K → VSL-1k3` (Strictly Deduplicated `N = 717`, `--space-norm`)
+
+| Model (Trained on Clean VSL-10K) | Samples | WER (%) ↓ | BLEU (%) ↑ | ROUGE-1 (%) ↑ | ROUGE-2 (%) ↑ | ROUGE-L (%) ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **BARTpho-syllable** (`vinai/bartpho-syllable`) | 717 | **58.64** | **32.21** | 88.20 | 65.31 | 75.63 |
+| **ViT5-large** (`VietAI/vit5-large`) | 717 | 59.31 | 31.75 | **88.42** | **65.67** | **75.99** |
+| **BARTpho-word** (`vinai/bartpho-word`) | 717 | 62.38 | 30.28 | 87.38 | 64.62 | 75.05 |
+| **ViT5-base** (`VietAI/vit5-base`) | 717 | 68.44 | 29.22 | 88.01 | 65.50 | 75.67 |
+| **PhoBERT2PhoBERT** (`sup-SimCSE-phobert-base`) | 717 | 71.46 | 22.42 | 80.65 | 56.68 | 69.50 |
+| **BiGRU + Attention Seq2Seq** (scratch) | 717 | 74.12 | 16.34 | 72.55 | 47.54 | 63.05 |
+
+#### (c) In-Domain `VSL-1k3` Leak-Free Test (`N = 143`, Trained on `502` Unique Pairs)
+
+| Model | Native `_` WER (%) ↓ | Native `_` BLEU (%) ↑ | Space-Norm WER (%) ↓ | Space-Norm BLEU (%) ↑ | ROUGE-1 (%) ↑ | ROUGE-2 (%) ↑ | ROUGE-L (%) ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ViT5-base** (`VietAI/vit5-base`) | **51.95** | **32.11** | **45.87** | **42.57** | 86.12 | 71.46 | **79.35** |
+| **ViT5-large** (`VietAI/vit5-large`) | 55.45 | 28.78 | 47.44 | 41.34 | **87.08** | **71.85** | 79.32 |
+| **BARTpho-word** (`vinai/bartpho-word`) | 68.31 | 23.17 | 49.63 | 37.73 | 84.65 | 67.28 | 77.37 |
+| **BARTpho-syllable** (`vinai/bartpho-syllable`) | 62.60 | 24.62 | 53.92 | 30.58 | 81.96 | 60.58 | 74.25 |
+| **PhoBERT2PhoBERT** (`sup-SimCSE-phobert-base`) | 85.97 | 5.50 | 83.49 | 6.93 | 49.24 | 28.01 | 44.05 |
+| **BiGRU + Attention Seq2Seq** (scratch) | 82.99 | 5.22 | 84.01 | 6.18 | 40.90 | 20.64 | 38.18 |
+
+*(**Native `_` vs. Space-Norm**: Raw `VSL-1k3` targets join compound words with underscores such as `giáo_viên`, whereas `VSL-10K` and legacy `eval_1k3` use spaces `giáo viên`. `Space-Norm` replaces `_` with spaces before scoring WER/BLEU to isolate VSL grammar accuracy from compound-word segmentation conventions; ROUGE-1/2/L are unchanged because ROUGE tokenizes on `_` automatically.)*
+
+#### (d) Leak-Free Beam-Width Ablation on `VSL-10K` Test (`N = 1,871`)
+
+| Model | `b=1` WER / BLEU | `b=3` WER / BLEU | `b=5` WER / BLEU | `b=7` WER / BLEU | `b=10` WER / BLEU |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **ViT5-large** | 1.86 / 96.94 | 1.95 / 96.90 | 1.84 / 96.98 | **1.81 / 97.02** | 1.83 / 96.98 |
+| **ViT5-base** | 1.88 / 96.78 | 1.89 / 96.76 | 1.86 / 96.80 | **1.83 / 96.83** | 1.85 / 96.82 |
+
+### 7.4 Training Models from Scratch / Fine-Tuning
+```bash
+# Leak-free deduplicated 0%-overlap splits for both VSL-10K and VSL-1k3 (recommended)
+python scripts/data/split_corpus_leakfree.py --output-dir data/splits_leakfree
+
+# Unified leak-free training & evaluation (supports vit5, bartpho, phobert2phobert)
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 python scripts/train/train_text2gloss_hf.py \
+  --run-name vit5_base_vsl10k --arch vit5 --base-model VietAI/vit5-base --prefix "sign-grammar: " \
+  --train-csv data/splits_leakfree/vsl10k_train.csv \
+  --val-csv data/splits_leakfree/vsl10k_val.csv \
+  --eval-csv vsl10k_test=data/splits_leakfree/vsl10k_test.csv \
+  --eval-csv vsl1k3_dedup=data/splits_leakfree/vsl1k3_eval_dedup_strict.csv \
+  --output-dir models/vit5_sign_grammar --pred-dir results/preds --result-json results/vit5_base.json \
+  --epochs 15 --patience 3 --batch-size 8 --grad-accum 2 --lr 5e-5 --num-beams 5 --seed 42
+
+# Legacy single-model training scripts (also supported)
+python scripts/data/split_corpus.py --output-dir data/splits
 python scripts/train/train_vit5.py \
   --base-model VietAI/vit5-base \
   --train-csv data/splits/train.csv \
   --output-dir models/vit5_sign_grammar \
   --epochs 15 --batch-size 4 --grad-accum 4 --lr 5e-5 --seed 42
-
-# 2. Fine-tune BARTpho
 python scripts/train/train_bartpho.py \
   --base-model vinai/bartpho-syllable \
   --train-csv data/splits/train.csv \
   --output-dir models/bartpho_sign_grammar \
   --epochs 15 --batch-size 6 --lr 5e-5 --seed 42
-
-# 3. Train BiGRU + Bahdanau Attention Seq2Seq baseline
 python scripts/train/train_seq2seq.py \
   --csv data/Corpus-Vie-VSL-10k/Corpus-Vie-VSL-10K.csv \
   --output-dir models/seq2seq_baseline \
   --epochs 50 --batch-size 128 --seed 42
-
-# 4. Run batch inference and evaluate predictions
-python scripts/eval/infer_text2gloss.py \
-  --input-csv data/splits/test.csv \
-  --model-dir models/vit5_sign_grammar \
-  --num-beams 5 \
-  --output-csv results/vit5_test_preds.csv
-python scripts/eval/evaluate_text2gloss.py --csv results/vit5_test_preds.csv --mode vietnamese
 ```
 
-### 7.4 Rebuilding Dictionary & FAISS Semantic Index + Latency Benchmarks
+### 7.5 Rebuilding Dictionary & FAISS Semantic Index + Latency Benchmarks
 ```bash
 # Rebuild dictionary JSON from normalized CSV (4,388 entries)
 python scripts/data/prepare_dictionary.py
