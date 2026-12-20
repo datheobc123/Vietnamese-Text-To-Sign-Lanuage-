@@ -186,7 +186,7 @@ Large binary artifacts exceed GitHub's 100 MB file limit and are hosted external
 
 | Asset | Size | Target Location (Default) | Environment Override | Download Link |
 | :--- | ---: | :--- | :--- | :--- |
-| Leak-free Text-to-Gloss Checkpoints (ViT5-base/large, BARTpho, PhoBERT2PhoBERT, Seq2Seq — VSL-10K & VSL-1k3) | ~16 GB (all) / ~868 MB (`vit5_base`) | `models/vit5_sign_grammar/` (or `models/vsl10k/...`) | `VSL_MODEL_DIR` | `[TODO: Add Google Drive URL]` |
+| Leak-free Text-to-Gloss Checkpoints (ViT5-base/large, BARTpho, PhoBERT2PhoBERT, Seq2Seq — VSL-10K & VSL-1k3) | ~16 GB (all) / ~868 MB (`vit5_base`) | `vsl10k/...` or `vsl1k3/...` | `VSL_MODEL_DIR` | [checkpoints](https://drive.google.com/drive/folders/1kAfLVzR7oKIXuoUt3ioofNMXyxDExnFm?usp=sharing) |
 | Full VSL Pose Keypoint Library (4,374 `.pose` files, `pose-format`) | ~17 GB | `data/poses/` | `VSL_POSE_DIR` | [Google Drive (`pose_format.zip`)](https://drive.google.com/file/d/1--kB4G0R-iYWNw-WOa45FrboKPbWPvwE/view?usp=sharing) |
 | PhoBERT Semantic Embedding Model | ~518 MB | Auto-downloaded from HF Hub | `VSL_SEMANTIC_MODEL` | [`VoVanPhuc/sup-SimCSE-VietNamese-phobert-base`](https://huggingface.co/VoVanPhuc/sup-SimCSE-VietNamese-phobert-base) |
 
